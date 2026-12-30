@@ -1,0 +1,2117 @@
+{
+  "device": {
+    "name": "LIS3DH",
+    "vendor": "STMicroelectronics",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x18",
+      "0x19"
+    ],
+    "word_size_bits": 8,
+    "byte_order": null
+  },
+  "registers": [
+    {
+      "name": "STATUS_REG_AUX",
+      "address": "0x07",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Status of the auxiliary ADC.",
+      "source": {
+        "page": 33,
+        "section": "8.1",
+        "quote": "STATUS_REG_AUX (07h)"
+      },
+      "fields": [
+        {
+          "name": "321OR",
+          "bits": "7",
+          "access": "RO",
+          "reset": "",
+          "description": "Overrun on any channel",
+          "source": {
+            "page": 33,
+            "quote": "321OR"
+          }
+        },
+        {
+          "name": "3OR",
+          "bits": "6",
+          "access": "RO",
+          "reset": "",
+          "description": "Overrun on channel 3",
+          "source": {
+            "page": 33,
+            "quote": "3OR"
+          }
+        },
+        {
+          "name": "2OR",
+          "bits": "5",
+          "access": "RO",
+          "reset": "",
+          "description": "Overrun on channel 2",
+          "source": {
+            "page": 33,
+            "quote": "2OR"
+          }
+        },
+        {
+          "name": "1OR",
+          "bits": "4",
+          "access": "RO",
+          "reset": "",
+          "description": "Overrun on channel 1",
+          "source": {
+            "page": 33,
+            "quote": "1OR"
+          }
+        },
+        {
+          "name": "321DA",
+          "bits": "3",
+          "access": "RO",
+          "reset": "",
+          "description": "New data on all channels",
+          "source": {
+            "page": 33,
+            "quote": "321DA 1, 2 and 3-axis new data available. Default value: 0"
+          }
+        },
+        {
+          "name": "3DA",
+          "bits": "2",
+          "access": "RO",
+          "reset": "",
+          "description": "New data on channel 3",
+          "source": {
+            "page": 33,
+            "quote": "3DA"
+          }
+        },
+        {
+          "name": "2DA",
+          "bits": "1",
+          "access": "RO",
+          "reset": "",
+          "description": "New data on channel 2",
+          "source": {
+            "page": 33,
+            "quote": "2DA"
+          }
+        },
+        {
+          "name": "1DA",
+          "bits": "0",
+          "access": "RO",
+          "reset": "",
+          "description": "New data on channel 1",
+          "source": {
+            "page": 33,
+            "quote": "1DA 1-axis new data available. Default value: 0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "OUT_ADC1_L",
+      "address": "0x08",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Auxiliary ADC channel 1, low byte.",
+      "source": {
+        "page": 33,
+        "section": "8.2",
+        "quote": "OUT_ADC1_L (08h), OUT_ADC1_H (09h)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC1_H",
+      "address": "0x09",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Auxiliary ADC channel 1, high byte.",
+      "source": {
+        "page": 33,
+        "section": "8.2",
+        "quote": "OUT_ADC1_L (08h), OUT_ADC1_H (09h)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC2_L",
+      "address": "0x0A",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Auxiliary ADC channel 2, low byte.",
+      "source": {
+        "page": 33,
+        "section": "8.3",
+        "quote": "OUT_ADC2_L (0Ah), OUT_ADC2_H (0Bh)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC2_H",
+      "address": "0x0B",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Auxiliary ADC channel 2, high byte.",
+      "source": {
+        "page": 33,
+        "section": "8.3",
+        "quote": "OUT_ADC2_L (0Ah), OUT_ADC2_H (0Bh)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC3_L",
+      "address": "0x0C",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Auxiliary ADC channel 3, low byte.",
+      "source": {
+        "page": 33,
+        "section": "8.4",
+        "quote": "OUT_ADC3_L (0Ch), OUT_ADC3_H (0Dh)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_ADC3_H",
+      "address": "0x0D",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Auxiliary ADC channel 3, high byte.",
+      "source": {
+        "page": 33,
+        "section": "8.4",
+        "quote": "OUT_ADC3_L (0Ch), OUT_ADC3_H (0Dh)"
+      },
+      "fields": []
+    },
+    {
+      "name": "WHO_AM_I",
+      "address": "0x0F",
+      "access": "RO",
+      "reset_value": "0x33",
+      "description": "Device identification.",
+      "source": {
+        "page": 34,
+        "section": "8.5",
+        "quote": "WHO_AM_I (0Fh)"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 31,
+        "quote": "WHO_AM_I r 0F 000 1111 00110011"
+      }
+    },
+    {
+      "name": "CTRL_REG0",
+      "address": "0x1E",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "Leave bits 0 to 6 at their default.",
+      "source": {
+        "page": 34,
+        "section": "8.6",
+        "quote": "CTRL_REG0 (1Eh)"
+      },
+      "fields": [
+        {
+          "name": "SDO_PU_DISC",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "1 = SDO/SA0 pull-up disconnected",
+          "source": {
+            "page": 34,
+            "quote": "SDO_PU_DISC"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "CTRL_REG0 rw 1E 001 1110 00010000"
+      }
+    },
+    {
+      "name": "TEMP_CFG_REG",
+      "address": "0x1F",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Temperature sensor and ADC.",
+      "source": {
+        "page": 34,
+        "section": "8.7",
+        "quote": "TEMP_CFG_REG (1Fh)"
+      },
+      "fields": [
+        {
+          "name": "ADC_EN",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "ADC enable",
+          "source": {
+            "page": 34,
+            "quote": "ADC_EN"
+          }
+        },
+        {
+          "name": "TEMP_EN",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Temperature sensor enable",
+          "source": {
+            "page": 34,
+            "quote": "TEMP_EN"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "TEMP_CFG_REG rw 1F 001 1111 00000000"
+      }
+    },
+    {
+      "name": "CTRL_REG1",
+      "address": "0x20",
+      "access": "RW",
+      "reset_value": "0x07",
+      "description": "Data rate and axes.",
+      "source": {
+        "page": 35,
+        "section": "8.8",
+        "quote": "CTRL_REG1 (20h)"
+      },
+      "fields": [
+        {
+          "name": "ODR",
+          "bits": "7:4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Data rate, see table 31",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "power_down"
+            },
+            {
+              "value": "0x1",
+              "name": "1hz"
+            },
+            {
+              "value": "0x2",
+              "name": "10hz"
+            },
+            {
+              "value": "0x3",
+              "name": "25hz"
+            },
+            {
+              "value": "0x4",
+              "name": "50hz"
+            },
+            {
+              "value": "0x5",
+              "name": "100hz"
+            },
+            {
+              "value": "0x6",
+              "name": "200hz"
+            },
+            {
+              "value": "0x7",
+              "name": "400hz"
+            },
+            {
+              "value": "0x8",
+              "name": "lp_1600hz"
+            },
+            {
+              "value": "0x9",
+              "name": "1344hz_lp_5376hz"
+            }
+          ],
+          "source": {
+            "page": 35,
+            "quote": "ODR3"
+          }
+        },
+        {
+          "name": "LPen",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Low-power mode",
+          "source": {
+            "page": 35,
+            "quote": "LPen"
+          }
+        },
+        {
+          "name": "Zen",
+          "bits": "2",
+          "access": "RW",
+          "reset": "1",
+          "description": "Z axis enable",
+          "source": {
+            "page": 35,
+            "quote": "Zen"
+          }
+        },
+        {
+          "name": "Yen",
+          "bits": "1",
+          "access": "RW",
+          "reset": "1",
+          "description": "Y axis enable",
+          "source": {
+            "page": 35,
+            "quote": "Yen"
+          }
+        },
+        {
+          "name": "Xen",
+          "bits": "0",
+          "access": "RW",
+          "reset": "1",
+          "description": "X axis enable",
+          "source": {
+            "page": 35,
+            "quote": "Xen"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "CTRL_REG1 rw 20 010 0000 00000111"
+      }
+    },
+    {
+      "name": "CTRL_REG2",
+      "address": "0x21",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "High-pass filter.",
+      "source": {
+        "page": 36,
+        "section": "8.9",
+        "quote": "CTRL_REG2 (21h)"
+      },
+      "fields": [
+        {
+          "name": "HPM",
+          "bits": "7:6",
+          "access": "RW",
+          "reset": "0",
+          "description": "High-pass filter mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "normal_reset"
+            },
+            {
+              "value": "0x1",
+              "name": "reference"
+            },
+            {
+              "value": "0x2",
+              "name": "normal"
+            },
+            {
+              "value": "0x3",
+              "name": "autoreset"
+            }
+          ],
+          "source": {
+            "page": 36,
+            "quote": "HPM1"
+          }
+        },
+        {
+          "name": "HPCF",
+          "bits": "5:4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Cutoff frequency",
+          "source": {
+            "page": 36,
+            "quote": "HPCF2"
+          }
+        },
+        {
+          "name": "FDS",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "1 = filtered data to output and FIFO",
+          "source": {
+            "page": 36,
+            "quote": "FDS"
+          }
+        },
+        {
+          "name": "HPCLICK",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Filter for click",
+          "source": {
+            "page": 36,
+            "quote": "HPCLICK"
+          }
+        },
+        {
+          "name": "HP_IA2",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Filter for interrupt 2",
+          "source": {
+            "page": 36,
+            "quote": "HP_IA2"
+          }
+        },
+        {
+          "name": "HP_IA1",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Filter for interrupt 1",
+          "source": {
+            "page": 36,
+            "quote": "HP_IA1"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "CTRL_REG2 rw 21 010 0001 00000000"
+      }
+    },
+    {
+      "name": "CTRL_REG3",
+      "address": "0x22",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupts on INT1.",
+      "source": {
+        "page": 36,
+        "section": "8.10",
+        "quote": "CTRL_REG3 (22h)"
+      },
+      "fields": [
+        {
+          "name": "I1_CLICK",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "Click",
+          "source": {
+            "page": 36,
+            "quote": "I1_CLICK"
+          }
+        },
+        {
+          "name": "I1_IA1",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt 1",
+          "source": {
+            "page": 36,
+            "quote": "I1_IA1"
+          }
+        },
+        {
+          "name": "I1_IA2",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt 2",
+          "source": {
+            "page": 36,
+            "quote": "I1_IA2"
+          }
+        },
+        {
+          "name": "I1_ZYXDA",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "New data",
+          "source": {
+            "page": 36,
+            "quote": "I1_ZYXDA"
+          }
+        },
+        {
+          "name": "I1_321DA",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "New ADC data",
+          "source": {
+            "page": 36,
+            "quote": "I1_321DA"
+          }
+        },
+        {
+          "name": "I1_WTM",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "FIFO watermark",
+          "source": {
+            "page": 36,
+            "quote": "I1_WTM"
+          }
+        },
+        {
+          "name": "I1_OVERRUN",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "FIFO overrun",
+          "source": {
+            "page": 36,
+            "quote": "I1_OVERRUN"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "CTRL_REG3 rw 22 010 0010 00000000"
+      }
+    },
+    {
+      "name": "CTRL_REG4",
+      "address": "0x23",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Range, resolution and self-test.",
+      "source": {
+        "page": 37,
+        "section": "8.11",
+        "quote": "CTRL_REG4 (23h)"
+      },
+      "fields": [
+        {
+          "name": "BDU",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "Block data update",
+          "source": {
+            "page": 37,
+            "quote": "BDU"
+          }
+        },
+        {
+          "name": "BLE",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Data byte order, high-resolution mode only",
+          "source": {
+            "page": 37,
+            "quote": "BLE"
+          }
+        },
+        {
+          "name": "FS",
+          "bits": "5:4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Full scale",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "2g"
+            },
+            {
+              "value": "0x1",
+              "name": "4g"
+            },
+            {
+              "value": "0x2",
+              "name": "8g"
+            },
+            {
+              "value": "0x3",
+              "name": "16g"
+            }
+          ],
+          "source": {
+            "page": 37,
+            "quote": "FS1"
+          }
+        },
+        {
+          "name": "HR",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "High-resolution mode",
+          "source": {
+            "page": 37,
+            "quote": "HR"
+          }
+        },
+        {
+          "name": "ST",
+          "bits": "2:1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Self-test",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "normal"
+            },
+            {
+              "value": "0x1",
+              "name": "self_test_0"
+            },
+            {
+              "value": "0x2",
+              "name": "self_test_1"
+            }
+          ],
+          "source": {
+            "page": 37,
+            "quote": "ST1"
+          }
+        },
+        {
+          "name": "SIM",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "SPI mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "4_wire"
+            },
+            {
+              "value": "0x1",
+              "name": "3_wire"
+            }
+          ],
+          "source": {
+            "page": 37,
+            "quote": "SIM SPI serial interface mode selection. Default value: 0"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "CTRL_REG4 rw 23 010 0011 00000000"
+      }
+    },
+    {
+      "name": "CTRL_REG5",
+      "address": "0x24",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Boot, FIFO and interrupt latching.",
+      "source": {
+        "page": 38,
+        "section": "8.12",
+        "quote": "CTRL_REG5 (24h)"
+      },
+      "fields": [
+        {
+          "name": "BOOT",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "Reboot memory content",
+          "source": {
+            "page": 38,
+            "quote": "BOOT"
+          }
+        },
+        {
+          "name": "FIFO_EN",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "FIFO enable",
+          "source": {
+            "page": 38,
+            "quote": "FIFO_EN"
+          }
+        },
+        {
+          "name": "LIR_INT1",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Latch interrupt 1",
+          "source": {
+            "page": 38,
+            "quote": "LIR_INT1"
+          }
+        },
+        {
+          "name": "D4D_INT1",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "4D detection on INT1",
+          "source": {
+            "page": 38,
+            "quote": "D4D_INT1"
+          }
+        },
+        {
+          "name": "LIR_INT2",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Latch interrupt 2",
+          "source": {
+            "page": 38,
+            "quote": "LIR_INT2"
+          }
+        },
+        {
+          "name": "D4D_INT2",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "4D detection on INT2",
+          "source": {
+            "page": 38,
+            "quote": "D4D_INT2"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "CTRL_REG5 rw 24 010 0100 00000000"
+      }
+    },
+    {
+      "name": "CTRL_REG6",
+      "address": "0x25",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupts on INT2.",
+      "source": {
+        "page": 38,
+        "section": "8.13",
+        "quote": "CTRL_REG6 (25h)"
+      },
+      "fields": [
+        {
+          "name": "I2_CLICK",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "Click",
+          "source": {
+            "page": 38,
+            "quote": "I2_CLICK"
+          }
+        },
+        {
+          "name": "I2_IA1",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt 1",
+          "source": {
+            "page": 38,
+            "quote": "I2_IA1"
+          }
+        },
+        {
+          "name": "I2_IA2",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt 2",
+          "source": {
+            "page": 38,
+            "quote": "I2_IA2"
+          }
+        },
+        {
+          "name": "I2_BOOT",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Boot",
+          "source": {
+            "page": 38,
+            "quote": "I2_BOOT"
+          }
+        },
+        {
+          "name": "I2_ACT",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Activity",
+          "source": {
+            "page": 38,
+            "quote": "I2_ACT"
+          }
+        },
+        {
+          "name": "INT_POLARITY",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "1 = active-low",
+          "source": {
+            "page": 38,
+            "quote": "INT_POLARITY"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "CTRL_REG6 rw 25 010 0101 00000000"
+      }
+    },
+    {
+      "name": "REFERENCE",
+      "address": "0x26",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Reference value for interrupt generation.",
+      "source": {
+        "page": 39,
+        "section": "8.14",
+        "quote": "REFERENCE (26h)"
+      },
+      "fields": [
+        {
+          "name": "Ref",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Reference value",
+          "source": {
+            "page": 39,
+            "quote": "Ref7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "REFERENCE rw 26 010 0110 00000000"
+      }
+    },
+    {
+      "name": "STATUS_REG",
+      "address": "0x27",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Acceleration data status.",
+      "source": {
+        "page": 39,
+        "section": "8.15",
+        "quote": "STATUS_REG (27h)"
+      },
+      "fields": [
+        {
+          "name": "ZYXOR",
+          "bits": "7",
+          "access": "RO",
+          "reset": "",
+          "description": "Overrun on any axis",
+          "source": {
+            "page": 39,
+            "quote": "ZYXOR"
+          }
+        },
+        {
+          "name": "ZOR",
+          "bits": "6",
+          "access": "RO",
+          "reset": "",
+          "description": "Z overrun",
+          "source": {
+            "page": 39,
+            "quote": "ZOR"
+          }
+        },
+        {
+          "name": "YOR",
+          "bits": "5",
+          "access": "RO",
+          "reset": "",
+          "description": "Y overrun",
+          "source": {
+            "page": 39,
+            "quote": "YOR"
+          }
+        },
+        {
+          "name": "XOR",
+          "bits": "4",
+          "access": "RO",
+          "reset": "",
+          "description": "X overrun",
+          "source": {
+            "page": 39,
+            "quote": "XOR"
+          }
+        },
+        {
+          "name": "ZYXDA",
+          "bits": "3",
+          "access": "RO",
+          "reset": "",
+          "description": "New data on all axes",
+          "source": {
+            "page": 39,
+            "quote": "ZYXDA"
+          }
+        },
+        {
+          "name": "ZDA",
+          "bits": "2",
+          "access": "RO",
+          "reset": "",
+          "description": "New Z data",
+          "source": {
+            "page": 39,
+            "quote": "ZDA"
+          }
+        },
+        {
+          "name": "YDA",
+          "bits": "1",
+          "access": "RO",
+          "reset": "",
+          "description": "New Y data",
+          "source": {
+            "page": 39,
+            "quote": "YDA"
+          }
+        },
+        {
+          "name": "XDA",
+          "bits": "0",
+          "access": "RO",
+          "reset": "",
+          "description": "New X data",
+          "source": {
+            "page": 39,
+            "quote": "XDA"
+          }
+        }
+      ]
+    },
+    {
+      "name": "OUT_X_L",
+      "address": "0x28",
+      "access": "RO",
+      "reset_value": null,
+      "description": "X acceleration, low byte. Two's complement, left-justified.",
+      "source": {
+        "page": 40,
+        "section": "8.16",
+        "quote": "OUT_X_L (28h), OUT_X_H (29h)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_X_H",
+      "address": "0x29",
+      "access": "RO",
+      "reset_value": null,
+      "description": "X acceleration, high byte. Two's complement, left-justified.",
+      "source": {
+        "page": 40,
+        "section": "8.16",
+        "quote": "OUT_X_L (28h), OUT_X_H (29h)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_Y_L",
+      "address": "0x2A",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Y acceleration, low byte. Two's complement, left-justified.",
+      "source": {
+        "page": 40,
+        "section": "8.17",
+        "quote": "OUT_Y_L (2Ah), OUT_Y_H (2Bh)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_Y_H",
+      "address": "0x2B",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Y acceleration, high byte. Two's complement, left-justified.",
+      "source": {
+        "page": 40,
+        "section": "8.17",
+        "quote": "OUT_Y_L (2Ah), OUT_Y_H (2Bh)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_Z_L",
+      "address": "0x2C",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Z acceleration, low byte. Two's complement, left-justified.",
+      "source": {
+        "page": 40,
+        "section": "8.18",
+        "quote": "OUT_Z_L (2Ch), OUT_Z_H (2Dh)"
+      },
+      "fields": []
+    },
+    {
+      "name": "OUT_Z_H",
+      "address": "0x2D",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Z acceleration, high byte. Two's complement, left-justified.",
+      "source": {
+        "page": 40,
+        "section": "8.18",
+        "quote": "OUT_Z_L (2Ch), OUT_Z_H (2Dh)"
+      },
+      "fields": []
+    },
+    {
+      "name": "FIFO_CTRL_REG",
+      "address": "0x2E",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "FIFO mode.",
+      "source": {
+        "page": 40,
+        "section": "8.19",
+        "quote": "FIFO_CTRL_REG (2Eh)"
+      },
+      "fields": [
+        {
+          "name": "FM",
+          "bits": "7:6",
+          "access": "RW",
+          "reset": "0",
+          "description": "FIFO mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "bypass"
+            },
+            {
+              "value": "0x1",
+              "name": "fifo"
+            },
+            {
+              "value": "0x2",
+              "name": "stream"
+            },
+            {
+              "value": "0x3",
+              "name": "stream_to_fifo"
+            }
+          ],
+          "source": {
+            "page": 40,
+            "quote": "FM1"
+          }
+        },
+        {
+          "name": "TR",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Trigger pin",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "int1"
+            },
+            {
+              "value": "0x1",
+              "name": "int2"
+            }
+          ],
+          "source": {
+            "page": 40,
+            "quote": "TR"
+          }
+        },
+        {
+          "name": "FTH",
+          "bits": "4:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Watermark level",
+          "source": {
+            "page": 40,
+            "quote": "FTH4"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "FIFO_CTRL_REG rw 2E 010 1110 00000000"
+      }
+    },
+    {
+      "name": "FIFO_SRC_REG",
+      "address": "0x2F",
+      "access": "RO",
+      "reset_value": null,
+      "description": "FIFO status.",
+      "source": {
+        "page": 41,
+        "section": "8.20",
+        "quote": "FIFO_SRC_REG (2Fh)"
+      },
+      "fields": [
+        {
+          "name": "WTM",
+          "bits": "7",
+          "access": "RO",
+          "reset": "",
+          "description": "Above watermark",
+          "source": {
+            "page": 41,
+            "quote": "WTM"
+          }
+        },
+        {
+          "name": "OVRN_FIFO",
+          "bits": "6",
+          "access": "RO",
+          "reset": "",
+          "description": "FIFO full",
+          "source": {
+            "page": 41,
+            "quote": "OVRN_FIFO"
+          }
+        },
+        {
+          "name": "EMPTY",
+          "bits": "5",
+          "access": "RO",
+          "reset": "",
+          "description": "FIFO empty",
+          "source": {
+            "page": 41,
+            "quote": "EMPTY"
+          }
+        },
+        {
+          "name": "FSS",
+          "bits": "4:0",
+          "access": "RO",
+          "reset": "",
+          "description": "Number of unread samples",
+          "source": {
+            "page": 41,
+            "quote": "FSS4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT1_CFG",
+      "address": "0x30",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupt 1 configuration.",
+      "source": {
+        "page": 41,
+        "section": "8.21",
+        "quote": "INT1_CFG (30h)"
+      },
+      "fields": [
+        {
+          "name": "AOI",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "And/or combination of events",
+          "source": {
+            "page": 41,
+            "quote": "AOI"
+          }
+        },
+        {
+          "name": "6D",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "6-direction detection",
+          "source": {
+            "page": 41,
+            "quote": "6D 6 direction detection function enabled. Default value: 0Refer to"
+          }
+        },
+        {
+          "name": "ZHIE",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on Z high",
+          "source": {
+            "page": 41,
+            "quote": "ZHIE"
+          }
+        },
+        {
+          "name": "ZLIE",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on Z low",
+          "source": {
+            "page": 41,
+            "quote": "ZLIE"
+          }
+        },
+        {
+          "name": "YHIE",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on Y high",
+          "source": {
+            "page": 41,
+            "quote": "YHIE"
+          }
+        },
+        {
+          "name": "YLIE",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on Y low",
+          "source": {
+            "page": 41,
+            "quote": "YLIE"
+          }
+        },
+        {
+          "name": "XHIE",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on X high",
+          "source": {
+            "page": 41,
+            "quote": "XHIE"
+          }
+        },
+        {
+          "name": "XLIE",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on X low",
+          "source": {
+            "page": 41,
+            "quote": "XLIE"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "INT1_CFG rw 30 011 0000 00000000"
+      }
+    },
+    {
+      "name": "INT1_SRC",
+      "address": "0x31",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Interrupt 1 source.",
+      "source": {
+        "page": 42,
+        "section": "8.22",
+        "quote": "INT1_SRC (31h)"
+      },
+      "fields": [
+        {
+          "name": "IA",
+          "bits": "6",
+          "access": "RC",
+          "reset": "",
+          "description": "Interrupt active. Cleared by reading",
+          "source": {
+            "page": 42,
+            "quote": "IA"
+          }
+        },
+        {
+          "name": "ZH",
+          "bits": "5",
+          "access": "RO",
+          "reset": "",
+          "description": "Z high event",
+          "source": {
+            "page": 42,
+            "quote": "ZH"
+          }
+        },
+        {
+          "name": "ZL",
+          "bits": "4",
+          "access": "RO",
+          "reset": "",
+          "description": "Z low event",
+          "source": {
+            "page": 42,
+            "quote": "ZL"
+          }
+        },
+        {
+          "name": "YH",
+          "bits": "3",
+          "access": "RO",
+          "reset": "",
+          "description": "Y high event",
+          "source": {
+            "page": 42,
+            "quote": "YH"
+          }
+        },
+        {
+          "name": "YL",
+          "bits": "2",
+          "access": "RO",
+          "reset": "",
+          "description": "Y low event",
+          "source": {
+            "page": 42,
+            "quote": "YL"
+          }
+        },
+        {
+          "name": "XH",
+          "bits": "1",
+          "access": "RO",
+          "reset": "",
+          "description": "X high event",
+          "source": {
+            "page": 42,
+            "quote": "XH"
+          }
+        },
+        {
+          "name": "XL",
+          "bits": "0",
+          "access": "RO",
+          "reset": "",
+          "description": "X low event",
+          "source": {
+            "page": 42,
+            "quote": "0 IA ZH ZL YH YL XH XL"
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT1_THS",
+      "address": "0x32",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupt 1 threshold.",
+      "source": {
+        "page": 43,
+        "section": "8.23",
+        "quote": "INT1_THS (32h)"
+      },
+      "fields": [
+        {
+          "name": "THS",
+          "bits": "6:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Threshold",
+          "source": {
+            "page": 43,
+            "quote": "THS6"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "INT1_THS rw 32 011 0010 00000000"
+      }
+    },
+    {
+      "name": "INT1_DURATION",
+      "address": "0x33",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupt 1 duration.",
+      "source": {
+        "page": 43,
+        "section": "8.24",
+        "quote": "INT1_DURATION (33h)"
+      },
+      "fields": [
+        {
+          "name": "D",
+          "bits": "6:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Duration, 1/ODR per LSB",
+          "source": {
+            "page": 43,
+            "quote": "D6"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "INT1_DURATION rw 33 011 0011 00000000"
+      }
+    },
+    {
+      "name": "INT2_CFG",
+      "address": "0x34",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupt 2 configuration.",
+      "source": {
+        "page": 44,
+        "section": "8.25",
+        "quote": "INT2_CFG (34h)"
+      },
+      "fields": [
+        {
+          "name": "AOI",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "And/or combination of events",
+          "source": {
+            "page": 44,
+            "quote": "AOI"
+          }
+        },
+        {
+          "name": "6D",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "6-direction detection",
+          "source": {
+            "page": 44,
+            "quote": "6D 6-direction detection function enabled. Default value: 0. Refer to"
+          }
+        },
+        {
+          "name": "ZHIE",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on Z high",
+          "source": {
+            "page": 44,
+            "quote": "ZHIE"
+          }
+        },
+        {
+          "name": "ZLIE",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on Z low",
+          "source": {
+            "page": 44,
+            "quote": "ZLIE"
+          }
+        },
+        {
+          "name": "YHIE",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on Y high",
+          "source": {
+            "page": 44,
+            "quote": "YHIE"
+          }
+        },
+        {
+          "name": "YLIE",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on Y low",
+          "source": {
+            "page": 44,
+            "quote": "YLIE"
+          }
+        },
+        {
+          "name": "XHIE",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on X high",
+          "source": {
+            "page": 44,
+            "quote": "XHIE"
+          }
+        },
+        {
+          "name": "XLIE",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Interrupt on X low",
+          "source": {
+            "page": 44,
+            "quote": "XLIE (0: disable interrupt request;"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "INT2_CFG rw 34 011 0100 00000000"
+      }
+    },
+    {
+      "name": "INT2_SRC",
+      "address": "0x35",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Interrupt 2 source.",
+      "source": {
+        "page": 45,
+        "section": "8.26",
+        "quote": "INT2_SRC (35h)"
+      },
+      "fields": [
+        {
+          "name": "IA",
+          "bits": "6",
+          "access": "RC",
+          "reset": "",
+          "description": "Interrupt active. Cleared by reading",
+          "source": {
+            "page": 45,
+            "quote": "IA"
+          }
+        },
+        {
+          "name": "ZH",
+          "bits": "5",
+          "access": "RO",
+          "reset": "",
+          "description": "Z high event",
+          "source": {
+            "page": 45,
+            "quote": "ZH"
+          }
+        },
+        {
+          "name": "ZL",
+          "bits": "4",
+          "access": "RO",
+          "reset": "",
+          "description": "Z low event",
+          "source": {
+            "page": 45,
+            "quote": "ZL"
+          }
+        },
+        {
+          "name": "YH",
+          "bits": "3",
+          "access": "RO",
+          "reset": "",
+          "description": "Y high event",
+          "source": {
+            "page": 45,
+            "quote": "YH"
+          }
+        },
+        {
+          "name": "YL",
+          "bits": "2",
+          "access": "RO",
+          "reset": "",
+          "description": "Y low event",
+          "source": {
+            "page": 45,
+            "quote": "YL"
+          }
+        },
+        {
+          "name": "XH",
+          "bits": "1",
+          "access": "RO",
+          "reset": "",
+          "description": "X high event",
+          "source": {
+            "page": 45,
+            "quote": "XH"
+          }
+        },
+        {
+          "name": "XL",
+          "bits": "0",
+          "access": "RO",
+          "reset": "",
+          "description": "X low event",
+          "source": {
+            "page": 45,
+            "quote": "0 IA ZH ZL YH YL XH XL"
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT2_THS",
+      "address": "0x36",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupt 2 threshold.",
+      "source": {
+        "page": 45,
+        "section": "8.27",
+        "quote": "INT2_THS (36h)"
+      },
+      "fields": [
+        {
+          "name": "THS",
+          "bits": "6:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Threshold",
+          "source": {
+            "page": 45,
+            "quote": "THS6"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "INT2_THS rw 36 011 0110 00000000"
+      }
+    },
+    {
+      "name": "INT2_DURATION",
+      "address": "0x37",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupt 2 duration.",
+      "source": {
+        "page": 46,
+        "section": "8.28",
+        "quote": "INT2_DURATION (37h)"
+      },
+      "fields": [
+        {
+          "name": "D",
+          "bits": "6:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Duration, 1/ODR per LSB",
+          "source": {
+            "page": 46,
+            "quote": "D6"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "INT2_DURATION rw 37 011 0111 00000000"
+      }
+    },
+    {
+      "name": "CLICK_CFG",
+      "address": "0x38",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Click detection.",
+      "source": {
+        "page": 46,
+        "section": "8.29",
+        "quote": "CLICK_CFG (38h)"
+      },
+      "fields": [
+        {
+          "name": "ZD",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Double click on Z",
+          "source": {
+            "page": 46,
+            "quote": "zd"
+          }
+        },
+        {
+          "name": "ZS",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Single click on Z",
+          "source": {
+            "page": 46,
+            "quote": "zs"
+          }
+        },
+        {
+          "name": "YD",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Double click on Y",
+          "source": {
+            "page": 46,
+            "quote": "yd"
+          }
+        },
+        {
+          "name": "YS",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Single click on Y",
+          "source": {
+            "page": 46,
+            "quote": "ys"
+          }
+        },
+        {
+          "name": "XD",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Double click on X",
+          "source": {
+            "page": 46,
+            "quote": "xd"
+          }
+        },
+        {
+          "name": "XS",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Single click on X",
+          "source": {
+            "page": 46,
+            "quote": "XS Enable interrupt single click on X-axis. Default value: 0"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "CLICK_CFG rw 38 011 1000 00000000"
+      }
+    },
+    {
+      "name": "CLICK_SRC",
+      "address": "0x39",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Click source.",
+      "source": {
+        "page": 47,
+        "section": "8.30",
+        "quote": "CLICK_SRC (39h)"
+      },
+      "fields": [
+        {
+          "name": "IA",
+          "bits": "6",
+          "access": "RO",
+          "reset": "",
+          "description": "Interrupt active",
+          "source": {
+            "page": 47,
+            "quote": "IA"
+          }
+        },
+        {
+          "name": "DCLICK",
+          "bits": "5",
+          "access": "RO",
+          "reset": "",
+          "description": "Double click",
+          "source": {
+            "page": 47,
+            "quote": "DCLICK"
+          }
+        },
+        {
+          "name": "SCLICK",
+          "bits": "4",
+          "access": "RO",
+          "reset": "",
+          "description": "Single click",
+          "source": {
+            "page": 47,
+            "quote": "SCLICK"
+          }
+        },
+        {
+          "name": "Sign",
+          "bits": "3",
+          "access": "RO",
+          "reset": "",
+          "description": "1 = negative",
+          "source": {
+            "page": 47,
+            "quote": "Sign"
+          }
+        },
+        {
+          "name": "Z",
+          "bits": "2",
+          "access": "RO",
+          "reset": "",
+          "description": "Click on Z",
+          "source": {
+            "page": 47,
+            "quote": "Z"
+          }
+        },
+        {
+          "name": "Y",
+          "bits": "1",
+          "access": "RO",
+          "reset": "",
+          "description": "Click on Y",
+          "source": {
+            "page": 47,
+            "quote": "(0: no interrupt, 1: Y high event has occurred)"
+          }
+        },
+        {
+          "name": "X",
+          "bits": "0",
+          "access": "RO",
+          "reset": "",
+          "description": "Click on X",
+          "source": {
+            "page": 47,
+            "quote": "X click detection. Default value: 0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CLICK_THS",
+      "address": "0x3A",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Click threshold.",
+      "source": {
+        "page": 47,
+        "section": "8.31",
+        "quote": "CLICK_THS (3Ah)"
+      },
+      "fields": [
+        {
+          "name": "LIR_Click",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "Keep the interrupt until CLICK_SRC is read",
+          "source": {
+            "page": 47,
+            "quote": "LIR_Click"
+          }
+        },
+        {
+          "name": "Ths",
+          "bits": "6:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Threshold",
+          "source": {
+            "page": 47,
+            "quote": "Ths6"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "CLICK_THS rw 3A 011 1010 00000000"
+      }
+    },
+    {
+      "name": "TIME_LIMIT",
+      "address": "0x3B",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Click time limit.",
+      "source": {
+        "page": 47,
+        "section": "8.32",
+        "quote": "TIME_LIMIT (3Bh)"
+      },
+      "fields": [
+        {
+          "name": "TLI",
+          "bits": "6:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Time limit",
+          "source": {
+            "page": 47,
+            "quote": "TLI6"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "TIME_LIMIT rw 3B 011 1011 00000000"
+      }
+    },
+    {
+      "name": "TIME_LATENCY",
+      "address": "0x3C",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Click latency.",
+      "source": {
+        "page": 48,
+        "section": "8.33",
+        "quote": "TIME_LATENCY (3Ch)"
+      },
+      "fields": [
+        {
+          "name": "TLA",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Latency",
+          "source": {
+            "page": 48,
+            "quote": "TLA7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "TIME_LATENCY rw 3C 011 1100 00000000"
+      }
+    },
+    {
+      "name": "TIME_WINDOW",
+      "address": "0x3D",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Click window.",
+      "source": {
+        "page": 48,
+        "section": "8.34",
+        "quote": "TIME WINDOW (3Dh)"
+      },
+      "fields": [
+        {
+          "name": "TW",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Window",
+          "source": {
+            "page": 48,
+            "quote": "TW7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "TIME_WINDOW rw 3D 011 1101 00000000"
+      }
+    },
+    {
+      "name": "ACT_THS",
+      "address": "0x3E",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Activity threshold.",
+      "source": {
+        "page": 48,
+        "section": "8.35",
+        "quote": "ACT_THS (3Eh)"
+      },
+      "fields": [
+        {
+          "name": "Acth",
+          "bits": "6:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Threshold",
+          "source": {
+            "page": 48,
+            "quote": "Acth6"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "ACT_THS rw 3E 011 1110 00000000"
+      }
+    },
+    {
+      "name": "ACT_DUR",
+      "address": "0x3F",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Activity duration.",
+      "source": {
+        "page": 48,
+        "section": "8.36",
+        "quote": "ACT_DUR (3Fh)"
+      },
+      "fields": [
+        {
+          "name": "ActD",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Duration",
+          "source": {
+            "page": 48,
+            "quote": "ActD7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "ACT_DUR rw 3F 011 1111 00000000"
+      }
+    }
+  ],
+  "init_hints": [
+    "Do not write to reserved registers. This can damage the device permanently (p35)."
+  ],
+  "init_steps": [
+    {
+      "op": "delay",
+      "ms": 5,
+      "note": "boot procedure after power-up",
+      "source": {
+        "page": 32
+      }
+    }
+  ],
+  "device_detected": true
+}

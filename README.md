@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="src/app/icon.svg" width="60" alt="Chipr logo" />
+<img src="src/app/icon.svg" width="60" alt="Ackbit logo" />
 
-# Chipr
+# Ackbit
 
-**Turn a sensor datasheet PDF into a verified register map and a working, page-cited C driver.**
+**Turn a sensor datasheet PDF into a register map you can check and a C driver.**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-chipr.vercel.app-3ddc91?style=flat-square)](https://chipr.vercel.app)
 &nbsp;
@@ -21,107 +21,74 @@
 
 <br/>
 
-<img src="docs/media/hero-desktop.png" alt="Chipr landing page" width="100%" />
+<img src="docs/media/hero-desktop.png" alt="Ackbit landing page" width="100%" />
 
 <br/>
 
 <details>
 <summary><b>See the full landing page</b></summary>
 <br/>
-<img src="docs/media/landing-full.png" alt="Full Chipr landing page, scrolled top to bottom" width="100%" />
+<img src="docs/media/landing-full.png" alt="Full Ackbit landing page, scrolled top to bottom" width="100%" />
 </details>
 
 <br/>
 
-Chipr reads an I²C/SPI sensor datasheet with an LLM and extracts a **structured register
-map**. You **verify and edit** that map inline (the trust checkpoint), then Chipr generates a
-C header, a driver skeleton, and a **cited, ordered init sequence**, each step linked back to the
-datasheet page it came from. The generated code comes from **deterministic templates**, not the
-model, so it's never hallucinated.
+Ackbit reads the datasheet of an I²C or SPI chip with an LLM and proposes a **register map**. You
+check it register by register, next to the datasheet. Then Ackbit generates a C header and a driver
+with typed getters and setters. If you approve every proposed init step, the driver also gets an
+`init()` function. The C comes from **fixed templates**, not from the model. The model can still
+misread a value, and then the code is wrong too. That is why you check the map first.
 
-It's tuned for clean, tabular sensor and peripheral chips like IMUs, temperature sensors, RTCs,
-and power monitors. It is not built for multi-chapter MCU reference manuals.
-
----
-
-## Why it's interesting
-
-- **Live streaming extraction.** Extraction can take up to two minutes, so the server streams
-  Server-Sent Events. Registers show up in the table as the model finds them, next to a phase
-  stepper, a running count, and an elapsed timer, instead of a blank spinner.
-- **Deterministic, schema-validated code generation.** The LLM only ever produces a register map,
-  validated against a strict [Zod schema](src/lib/schema/registerMap.ts). All C output is built
-  from pure [template functions](src/lib/generate/), so the code is reproducible and the model
-  can't invent registers or values.
-- **Every line is cited.** Each register and init step links back to the datasheet page it came
-  from. Clicking a citation scrolls the source PDF to that page.
-- **Multi-provider and BYOK.** Anthropic, OpenAI, and Gemini sit behind a single interface. Bring
-  your own key (never stored or logged) or use the server default.
-- **Accessible and responsive.** Real `tablist`/`tabpanel` semantics, `aria-live` narration of the
-  extraction, keyboard generation (`⌘/Ctrl+Enter`), reduced-motion support, and a mobile layout
-  that reflows to small screens instead of hiding features.
-- **Tested.** 50 unit tests cover the schema contract, sanitization, template generation, and the
-  extraction retry path. `tsc` runs strict and ESLint is clean.
+It is made for sensors and other peripheral chips with clear register tables. It is not made for MCU
+reference manuals.
 
 ---
 
-## See it work
+## What it does
 
-| Verify the extracted map | Generate cited C |
+- **Evidence for each value.** The model has to quote the datasheet for each address, reset value and
+  field. Ackbit [searches the PDF text](src/lib/evidence/match.ts) for the quote and shows "found in
+  datasheet", "not found" or "edited by you". "Found" for a field means that its name is in the quote.
+  It does not prove the bit position, so compare that yourself.
+- **Checks without a model.** A [validator](src/lib/validate/validateMap.ts) finds overlapping fields,
+  duplicate addresses, values that do not fit and impossible init steps. Errors block the code.
+- **Review by keyboard.** `N` next, `P` previous, `A` approve, `E` edit, `/` search, `Ctrl+Z` undo.
+  Errors come first, then values without evidence.
+- **Same map, same code.** All C is built by pure [template functions](src/lib/generate/) in your browser.
+- **Compiled in tests.** Generated C is built with `-std=c99 -Wall -Wextra -Werror` and run against
+  a mock bus, for 8-, 16-, 24- and 32-bit registers in both byte orders.
+- **Your work stays in the browser.** It is saved after each edit. The download contains the map as
+  JSON, which you can open again later.
+
+---
+
+## Screenshots
+
+| Review | Generated files |
 |---|---|
-| <img src="docs/media/cockpit-verify.png" alt="Register table beside the source datasheet" /> | <img src="docs/media/cockpit-code.png" alt="Generated C header with brand syntax theme" /> |
+| <img src="docs/media/cockpit-verify.png" alt="Register list, bit-field diagram and datasheet quote" /> | <img src="docs/media/cockpit-code.png" alt="Generated C header" /> |
 
-| Live streaming extraction | Mobile |
+| Extraction | Mobile |
 |---|---|
-| <img src="docs/media/extract-progress.png" alt="Streaming extraction progress card" /> | <img src="docs/media/hero-mobile.png" alt="Responsive mobile layout" width="280" /> |
+| <img src="docs/media/extract-progress.png" alt="Progress of an extraction" /> | <img src="docs/media/hero-mobile.png" alt="Review on a phone" width="280" /> |
 
-> The screenshots above are a real run against the [TI TMP117](https://www.ti.com/product/TMP117)
-> temperature-sensor datasheet.
+> The screenshots show the prepared [TI TMP117](https://www.ti.com/product/TMP117) example.
 
 ---
 
 ## How it works
 
-```
-          ┌─────────────┐   PDF + prompt    ┌──────────────┐
- Upload → │   /extract  │ ────────────────► │  LLM (stream)│
-          └─────────────┘                   └──────┬───────┘
-                 │  SSE: phase + registersFound     │ raw JSON
-                 ▼                                   ▼
-          ┌─────────────┐   strict parse     ┌──────────────┐
-          │  Register   │ ◄───────────────── │  Zod schema  │
-          │    table    │   (verify + edit)  │  validation  │
-          └──────┬──────┘                    └──────────────┘
-                 │ verified map
-                 ▼
-          ┌─────────────┐   deterministic    ┌──────────────┐
- Generate→│  /generate  │ ────────────────►  │  C templates │ → _regs.h
-          └─────────────┘   (no LLM codegen) │  + init seq  │ → .c / .h
-                                             └──────────────┘ → init sequence
-```
-
-**The trust model:** the LLM is confined to *reading* the datasheet into a validated data
-structure. A human verifies it. Code is then generated by deterministic functions and cited back
-to the source. The model never writes the C.
-
-The four stages (**Upload · Extract · Verify · Generate**) are tracked by the lit stage rail
-across the top of the UI.
+1. The browser sends the PDF to `/api/extract`, which passes it to the model and streams the progress.
+2. The reply is checked against a [Zod schema](src/lib/schema/registerMap.ts).
+3. The browser opens the same PDF with pdf.js and looks for each quote.
+4. You correct and approve the registers.
+5. The browser generates the C files.
 
 ---
 
 ## Tech stack
 
-| Area | Choice |
-|------|--------|
-| Framework | Next.js 16 (App Router, Turbopack), React 19 |
-| Language | TypeScript (strict) |
-| Styling | Tailwind CSS v4, custom design tokens |
-| Motion | Framer Motion + GSAP, all `prefers-reduced-motion`-guarded |
-| LLM | Anthropic / OpenAI / Gemini behind one interface |
-| Validation | Zod |
-| Syntax highlighting | Shiki (custom brand theme, lazy-loaded) |
-| Persistence (optional) | Supabase |
-| Testing | Vitest |
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, Zod, pdf.js, Shiki, Vitest.
 
 ---
 
@@ -135,19 +102,19 @@ npm run dev                        # http://localhost:3000
 
 **Environment variables** (`.env.local`):
 
-- **At least one provider key** (used server-side for extraction and init-sequence reasoning):
+- **At least one provider key** (used server-side for extraction):
   - `GEMINI_API_KEY`: Google Gemini (`gemini-2.5-flash`), the **free** path.
   - `ANTHROPIC_API_KEY`: Anthropic (`claude-sonnet-4-6`).
   - `OPENAI_API_KEY`: OpenAI (`gpt-4o`), **paid**.
-- `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`:
-  **optional.** They enable persistence and the example gallery. Without them the app still works
-  end to end; the gallery just stays empty.
+
+Uploads and extracted maps are not stored on the server. Requests without an own key are limited to
+5 per hour and IP address. That counter lives in memory, so set a Vercel Firewall rule as well.
 
 ### Providers
 
-Pick the active provider from the dropdown in the top-right. Key resolution per request is:
-**your BYOK key** (if supplied) → the server's `.env` default → a friendly typed error. Open the
-settings popover next to the dropdown to paste your own key; BYOK keys are **never stored or
+Pick the provider below the upload field. Key resolution per request is:
+**your BYOK key** (if supplied) → the server's `.env` default → a friendly typed error. Your own
+key goes in the field next to the provider; BYOK keys are **never stored or
 logged** and are sent only to the provider you chose for that one request.
 
 Each provider's env var accepts a **comma-separated list of keys** (e.g. `key1,key2,key3`). The
@@ -160,16 +127,6 @@ retries once if the active key comes back rate-limited (HTTP 429).
 | Anthropic | `claude-sonnet-4-6` | Native PDF reading.                     |
 | OpenAI    | `gpt-4o`            | Paid; base64 PDF file part.             |
 
-### Optional: Supabase example gallery
-
-Apply the schema in `supabase/migrations/0001_init.sql`, then run a few extractions and mark them
-as examples:
-
-```sql
-update extractions set is_example = true
-where device_name in ('BMI270', 'TMP117', 'DS3231');
-```
-
 ---
 
 ## Scripts
@@ -177,8 +134,9 @@ where device_name in ('BMI270', 'TMP117', 'DS3231');
 ```bash
 npm run dev      # dev server (Turbopack)
 npm run build    # production build
-npm run test     # vitest suite (50 tests)
+npm run test     # vitest suite, compile tests need gcc or CC="..."
 npm run lint     # eslint
+npm run benchmark  # real extractions, costs money, see bench/README.md
 ```
 
 ---
@@ -189,27 +147,32 @@ npm run lint     # eslint
 src/
 ├─ app/
 │  ├─ api/extract/      # SSE streaming extraction route
-│  ├─ api/generate/     # deterministic C generation route
 │  ├─ opengraph-image   # branded social card
 │  └─ page.tsx          # client state machine (stage, map, files)
-├─ components/          # AppShell, Cockpit, RegisterTable, CodeViewer, …
+├─ components/          # Landing, Review and its panes
 └─ lib/
-   ├─ schema/           # the Zod register-map contract
+   ├─ schema/           # the register map
    ├─ extract/          # PDF → validated map (with one retry)
-   ├─ generate/         # map → C header / driver / init sequence (deterministic)
-   ├─ llm/              # multi-provider abstraction (+ streaming seam)
-   └─ motion/           # GSAP loader, variants, reduced-motion hook
+   ├─ evidence/         # finds quotes in the PDF
+   ├─ validate/         # rules that check a map without a model
+   ├─ review/           # edits, undo, order, autosave
+   ├─ generate/         # map → C header and driver
+   ├─ benchmark/        # scores an extraction against a checked map
+   ├─ examples/         # maps transcribed from the datasheets
+   └─ llm/              # Anthropic, OpenAI and Gemini behind one interface
+bench/                  # runs the benchmark
+hardware/tmp117/        # board test for the TMP117 driver
 ```
 
 ---
 
-## Status & roadmap
+## Not done yet
 
-Chipr is a working demo, deployed and tested. Possible next steps:
-
-- Wider chip coverage (multi-bank register files, paged maps).
-- Per-field confidence surfaced from the model.
-- More target languages (Rust `embedded-hal`, MicroPython).
+- No accuracy figures: the benchmark has not been run, and 5 of the planned 10 chips are missing.
+- The generated TMP117 driver compiles for an Arduino Uno but has not been tested on a board.
+- PDFs above about 4 MB fail on Vercel, which limits the size of a request.
+- No CMSIS-SVD export. SVD describes memory-mapped registers with byte offsets. On chips like the
+  TMP117 each address holds 16 bits, so the registers would overlap.
 
 ---
 

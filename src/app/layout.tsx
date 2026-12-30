@@ -1,42 +1,42 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Source_Code_Pro, Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = Source_Code_Pro({
+  variable: "--font-source-code",
   subsets: ["latin"],
 });
 
 const SITE_URL = "https://chipr.vercel.app";
 const DESCRIPTION =
-  "Drop a sensor datasheet PDF. Chipr extracts a verified register map, you correct anything the model got wrong, then it generates a header, driver skeleton, and a page-cited init sequence, all from deterministic templates, never hallucinated.";
+  "Drop a sensor datasheet PDF. Ackbit extracts the register map with page references, you check it, and fixed templates generate a C header and driver.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Chipr · datasheet → C driver",
-    template: "%s · Chipr",
+    default: "Ackbit · datasheet → C driver",
+    template: "%s · Ackbit",
   },
   description: DESCRIPTION,
-  applicationName: "Chipr",
+  applicationName: "Ackbit",
   authors: [{ name: "Piyush Nagpal" }],
   keywords: ["embedded", "firmware", "C driver", "datasheet", "register map", "I2C", "SPI", "code generation"],
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Chipr",
-    title: "Chipr · datasheet → C driver",
+    siteName: "Ackbit",
+    title: "Ackbit · datasheet → C driver",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chipr · datasheet → C driver",
+    title: "Ackbit · datasheet → C driver",
     description: DESCRIPTION,
   },
 };
@@ -49,9 +49,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sans.variable} ${mono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <head>
+        {/* Runs before the first paint so a stored theme does not flash. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{const t=localStorage.getItem("ackbit:theme");if(t)document.documentElement.dataset.theme=t}catch{}` }} />
+      </head>
+      <body className="min-h-full">
         {children}
         <Analytics />
       </body>

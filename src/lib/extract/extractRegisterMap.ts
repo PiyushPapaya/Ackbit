@@ -1,4 +1,4 @@
-import { RegisterMapSchema, type RegisterMap } from "@/lib/schema/registerMap";
+import { InitStepSchema, RegisterMapSchema, type RegisterMap } from "@/lib/schema/registerMap";
 import { buildExtractionPrompt } from "@/lib/extract/prompt";
 
 export type TextCaller = (prompt: string, pdf: Buffer) => Promise<string>;
@@ -15,8 +15,20 @@ function stripFences(s: string): string {
 function tryParse(raw: string): RegisterMap | null {
   try {
     const obj = JSON.parse(stripFences(raw));
-    const res = RegisterMapSchema.safeParse(obj);
-    return res.success ? res.data : null;
+    // One malformed init step must not discard the whole map. Keep it as a note instead.
+    const proposed: unknown[] = Array.isArray(obj.init_steps) ? obj.init_steps : [];
+    const readable = proposed.filter((s) => InitStepSchema.safeParse(s).success);
+    const unreadable = proposed.filter((s) => !readable.includes(s));
+    const res = RegisterMapSchema.safeParse({ ...obj, init_steps: readable });
+    if (!res.success) return null;
+    const map = res.data;
+    // Only the user approves or edits, whatever the model claims.
+    map.registers = map.registers.map((r) => ({
+      ...r, approved: false, edited: false, reset_edited: false, fields: r.fields.map((f) => ({ ...f, edited: false })),
+    }));
+    map.init_steps = map.init_steps.map((s) => ({ ...s, approved: false }));
+    map.init_hints.push(...unreadable.map((s) => `Unreadable init step: ${JSON.stringify(s)}`));
+    return map;
   } catch {
     return null;
   }

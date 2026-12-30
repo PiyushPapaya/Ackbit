@@ -1,0 +1,704 @@
+{
+  "device": {
+    "name": "MCP23017",
+    "vendor": "Microchip",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x20",
+      "0x21",
+      "0x22",
+      "0x23",
+      "0x24",
+      "0x25",
+      "0x26",
+      "0x27"
+    ],
+    "word_size_bits": 8,
+    "byte_order": null
+  },
+  "registers": [
+    {
+      "name": "IODIRA",
+      "address": "0x00",
+      "access": "RW",
+      "reset_value": "0xFF",
+      "description": "Pin direction. 1 = input.",
+      "source": {
+        "page": 17,
+        "section": "3.5.1",
+        "quote": "IODIRA 00"
+      },
+      "fields": [
+        {
+          "name": "IO",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0xFF",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "bit 7-0 IO<7:0>:"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "IODIRA 00 IO7 IO6 IO5 IO4 IO3 IO2 IO1 IO0 1111 1111"
+      }
+    },
+    {
+      "name": "IODIRB",
+      "address": "0x01",
+      "access": "RW",
+      "reset_value": "0xFF",
+      "description": "Pin direction. 1 = input.",
+      "source": {
+        "page": 17,
+        "section": "3.5.1",
+        "quote": "IODIRB 01"
+      },
+      "fields": [
+        {
+          "name": "IO",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0xFF",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "bit 7-0 IO<7:0>:"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "IODIRB 01 IO7 IO6 IO5 IO4 IO3 IO2 IO1 IO0 1111 1111"
+      }
+    },
+    {
+      "name": "IPOLA",
+      "address": "0x02",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Input polarity. 1 = inverted.",
+      "source": {
+        "page": 17,
+        "section": "3.5.2",
+        "quote": "IPOLA 02"
+      },
+      "fields": [
+        {
+          "name": "IP",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "bit 7-0 IP<7:0>:"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "IPOLA 02 IP7 IP6 IP5 IP4 IP3 IP2 IP1 IP0 0000 0000"
+      }
+    },
+    {
+      "name": "IPOLB",
+      "address": "0x03",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Input polarity. 1 = inverted.",
+      "source": {
+        "page": 17,
+        "section": "3.5.2",
+        "quote": "IPOLB 03"
+      },
+      "fields": [
+        {
+          "name": "IP",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "bit 7-0 IP<7:0>:"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "IPOLB 03 IP7 IP6 IP5 IP4 IP3 IP2 IP1 IP0 0000 0000"
+      }
+    },
+    {
+      "name": "GPINTENA",
+      "address": "0x04",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupt-on-change enable.",
+      "source": {
+        "page": 17,
+        "section": "3.5.3",
+        "quote": "GPINTENA 04"
+      },
+      "fields": [
+        {
+          "name": "GPINT",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "GPINT7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "GPINTENA 04 GPINT7 GPINT6 GPINT5 GPINT4 GPINT3 GPINT2 GPINT1 GPINT0 0000 0000"
+      }
+    },
+    {
+      "name": "GPINTENB",
+      "address": "0x05",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Interrupt-on-change enable.",
+      "source": {
+        "page": 17,
+        "section": "3.5.3",
+        "quote": "GPINTENB 05"
+      },
+      "fields": [
+        {
+          "name": "GPINT",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "GPINT7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "GPINTENB 05 GPINT7 GPINT6 GPINT5 GPINT4 GPINT3 GPINT2 GPINT1 GPINT0 0000 0000"
+      }
+    },
+    {
+      "name": "DEFVALA",
+      "address": "0x06",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Compare value for interrupt-on-change.",
+      "source": {
+        "page": 17,
+        "section": "3.5.4",
+        "quote": "DEFVALA 06"
+      },
+      "fields": [
+        {
+          "name": "DEF",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "07 DEF7 DEF6 DEF5 DEF4 DEF3 DEF2 DEF1 DEF0 0000 0000"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "DEFVALA 06 DEF7 DEF6 DEF5 DEF4 DEF3 DEF2 DEF1 DEF0 0000 0000"
+      }
+    },
+    {
+      "name": "DEFVALB",
+      "address": "0x07",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Compare value for interrupt-on-change.",
+      "source": {
+        "page": 17,
+        "section": "3.5.4",
+        "quote": "DEFVALB 07"
+      },
+      "fields": [
+        {
+          "name": "DEF",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "07 DEF7 DEF6 DEF5 DEF4 DEF3 DEF2 DEF1 DEF0 0000 0000"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "DEFVALB 07 DEF7 DEF6 DEF5 DEF4 DEF3 DEF2 DEF1 DEF0 0000 0000"
+      }
+    },
+    {
+      "name": "INTCONA",
+      "address": "0x08",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "1 = compare with DEFVAL, 0 = compare with the previous value.",
+      "source": {
+        "page": 17,
+        "section": "3.5.5",
+        "quote": "INTCONA 08"
+      },
+      "fields": [
+        {
+          "name": "IOC",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "IOC7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "INTCONA 08 IOC7 IOC6 IOC5 IOC4 IOC3 IOC2 IOC1 IOC0 0000 0000"
+      }
+    },
+    {
+      "name": "INTCONB",
+      "address": "0x09",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "1 = compare with DEFVAL, 0 = compare with the previous value.",
+      "source": {
+        "page": 17,
+        "section": "3.5.5",
+        "quote": "INTCONB 09"
+      },
+      "fields": [
+        {
+          "name": "IOC",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "IOC7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "INTCONB 09 IOC7 IOC6 IOC5 IOC4 IOC3 IOC2 IOC1 IOC0 0000 0000"
+      }
+    },
+    {
+      "name": "IOCON",
+      "address": "0x0A",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Configuration, shared by both ports. Also mapped to 0x0B.",
+      "source": {
+        "page": 17,
+        "section": "3.5.6",
+        "quote": "IOCON 0A"
+      },
+      "fields": [
+        {
+          "name": "BANK",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "Register mapping. This map is valid for BANK = 0 only",
+          "source": {
+            "page": 21,
+            "quote": "bit 7 BANK:"
+          }
+        },
+        {
+          "name": "MIRROR",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Connect INTA and INTB internally",
+          "source": {
+            "page": 21,
+            "quote": "bit 6 MIRROR:"
+          }
+        },
+        {
+          "name": "SEQOP",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "1 = address pointer does not increment",
+          "source": {
+            "page": 21,
+            "quote": "bit 5 SEQOP:"
+          }
+        },
+        {
+          "name": "DISSLW",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "1 = SDA slew rate control disabled",
+          "source": {
+            "page": 21,
+            "quote": "bit 4 DISSLW:"
+          }
+        },
+        {
+          "name": "HAEN",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Address pins, MCP23S17 only",
+          "source": {
+            "page": 21,
+            "quote": "bit 3 HAEN:"
+          }
+        },
+        {
+          "name": "ODR",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "1 = INT pin is open-drain",
+          "source": {
+            "page": 21,
+            "quote": "bit 2 ODR:"
+          }
+        },
+        {
+          "name": "INTPOL",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "INT pin polarity",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "active_low"
+            },
+            {
+              "value": "0x1",
+              "name": "active_high"
+            }
+          ],
+          "source": {
+            "page": 21,
+            "quote": "bit 1 INTPOL:"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "IOCON 0A BANK MIRROR SEQOP DISSLW HAEN ODR INTPOL — 0000 0000"
+      }
+    },
+    {
+      "name": "GPPUA",
+      "address": "0x0C",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "100 kΩ pull-up on inputs.",
+      "source": {
+        "page": 17,
+        "section": "3.5.7",
+        "quote": "GPPUA 0C"
+      },
+      "fields": [
+        {
+          "name": "PU",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "PU7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "GPPUA 0C PU7 PU6 PU5 PU4 PU3 PU2 PU1 PU0 0000 0000"
+      }
+    },
+    {
+      "name": "GPPUB",
+      "address": "0x0D",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "100 kΩ pull-up on inputs.",
+      "source": {
+        "page": 17,
+        "section": "3.5.7",
+        "quote": "GPPUB 0D"
+      },
+      "fields": [
+        {
+          "name": "PU",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "PU7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 17,
+        "quote": "GPPUB 0D PU7 PU6 PU5 PU4 PU3 PU2 PU1 PU0 0000 0000"
+      }
+    },
+    {
+      "name": "INTFA",
+      "address": "0x0E",
+      "access": "RO",
+      "reset_value": "0x00",
+      "description": "Pin that caused the interrupt.",
+      "source": {
+        "page": 18,
+        "section": "3.5.8",
+        "quote": "INTFA 0E"
+      },
+      "fields": [
+        {
+          "name": "INT",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "07 INT7 INT6 INT5 INT4 INT3 INT2 INT1 INTO 0000 0000"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 18,
+        "quote": "INTFA 0E INT7 INT6 INT5 INT4 INT3 INT2 INT1 INTO 0000 0000"
+      }
+    },
+    {
+      "name": "INTFB",
+      "address": "0x0F",
+      "access": "RO",
+      "reset_value": "0x00",
+      "description": "Pin that caused the interrupt.",
+      "source": {
+        "page": 18,
+        "section": "3.5.8",
+        "quote": "INTFB 0F"
+      },
+      "fields": [
+        {
+          "name": "INT",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 17,
+            "quote": "07 INT7 INT6 INT5 INT4 INT3 INT2 INT1 INTO 0000 0000"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 18,
+        "quote": "INTFB 0F INT7 INT6 INT5 INT4 INT3 INT2 INT1 INTO 0000 0000"
+      }
+    },
+    {
+      "name": "INTCAPA",
+      "address": "0x10",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Port value when the interrupt occurred. Reading clears the interrupt.",
+      "source": {
+        "page": 18,
+        "section": "3.5.9",
+        "quote": "INTCAPA 10"
+      },
+      "fields": [
+        {
+          "name": "ICP",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "ICP7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "INTCAPB",
+      "address": "0x11",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Port value when the interrupt occurred. Reading clears the interrupt.",
+      "source": {
+        "page": 18,
+        "section": "3.5.9",
+        "quote": "INTCAPB 11"
+      },
+      "fields": [
+        {
+          "name": "ICP",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "ICP7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GPIOA",
+      "address": "0x12",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Port value. Writing changes the output latch.",
+      "source": {
+        "page": 18,
+        "section": "3.5.10",
+        "quote": "GPIOA 12"
+      },
+      "fields": [
+        {
+          "name": "GP",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "GP7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 18,
+        "quote": "GPIOA 12 GP7 GP6 GP5 GP4 GP3 GP2 GP1 GP0 0000 0000"
+      }
+    },
+    {
+      "name": "GPIOB",
+      "address": "0x13",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Port value. Writing changes the output latch.",
+      "source": {
+        "page": 18,
+        "section": "3.5.10",
+        "quote": "GPIOB 13"
+      },
+      "fields": [
+        {
+          "name": "GP",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "GP7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 18,
+        "quote": "GPIOB 13 GP7 GP6 GP5 GP4 GP3 GP2 GP1 GP0 0000 0000"
+      }
+    },
+    {
+      "name": "OLATA",
+      "address": "0x14",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Output latch.",
+      "source": {
+        "page": 18,
+        "section": "3.5.11",
+        "quote": "OLATA 14"
+      },
+      "fields": [
+        {
+          "name": "OL",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "OL7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 18,
+        "quote": "OLATA 14 OL7 OL6 OL5 OL4 OL3 OL2 OL1 OL0 0000 0000"
+      }
+    },
+    {
+      "name": "OLATB",
+      "address": "0x15",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Output latch.",
+      "source": {
+        "page": 18,
+        "section": "3.5.11",
+        "quote": "OLATB 15"
+      },
+      "fields": [
+        {
+          "name": "OL",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "One bit per pin",
+          "source": {
+            "page": 18,
+            "quote": "OL7"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 18,
+        "quote": "OLATB 15 OL7 OL6 OL5 OL4 OL3 OL2 OL1 OL0 0000 0000"
+      }
+    }
+  ],
+  "init_hints": [
+    "Addresses are for IOCON.BANK = 0, the state after reset (p17).",
+    "GPA7 and GPB7 must be configured as outputs on the MCP23017 (p18)."
+  ],
+  "init_steps": [],
+  "device_detected": true
+}

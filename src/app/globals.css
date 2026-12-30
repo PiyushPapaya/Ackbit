@@ -1,157 +1,49 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-source-sans);
+  --font-mono: var(--font-source-code);
+  --color-bg: light-dark(#f4f5f3, #141816);
+  --color-panel: light-dark(#e9ebe7, #1c211f);
+  --color-select: light-dark(#dce3dc, #29312d);
+  --color-line: light-dark(#c5cbc6, #37403b);
+  --color-ink: light-dark(#16201c, #e9eeea);
+  --color-muted: light-dark(#55605b, #9aa69f);
+  /* Status only. Nothing else in the interface is coloured. */
+  --color-ok: light-dark(#17693f, #74c998);
+  --color-warn: light-dark(#805300, #e8b45c);
+  --color-error: light-dark(#b3261e, #ff9389);
 }
 
-:root {
-  /* Surfaces — warm near-black, no pure black/white anywhere. */
-  --bg: #0b0b0e;
-  --panel: #131316;
-  --panel-2: #17171b;
-  --panel-raised: #1c1c21; /* WorkPane — the focus surface, lifted above source */
-  --border: #232327;
-  --border-bright: #313138;
-
-  /* Accent — one refined brand color, reserved for primary action + "live/active now". */
-  --accent: #6c63ff;
-  --accent-bright: #8a82ff;
-  --accent-rgb: 108, 99, 255;
-  --done: #4fae7c;   /* completed states read calmer than the active pulse */
-  --focus: #8a82ff;  /* focus ring, aliased so it can diverge from accent later */
-
-  /* Reference / secondary — neutral, never a competing brand hue. */
-  --link: #9aa3b5;
-  --warn: #e3a34d;
-  --error: #f0656c;
-
-  /* Text */
-  --text: #f3f3f6;
-  --muted: #8c8c96;
-  --muted-strong: #b6b6c0;
-
-  /* Radius scales with element size — small hit targets stay tight (Tailwind's
-     default 4px `rounded`), mid-size controls (buttons/inputs/chips/badges)
-     use --radius, standalone cards/overlays use --radius-lg. Never mix scales
-     on siblings that share a row. */
-  --radius: 10px;
-  --radius-lg: 16px;
-
-  /* Fluid type scale (minor-third-ish, viewport-aware). */
-  --step--1: clamp(0.6875rem, 0.66rem + 0.14vw, 0.75rem);   /* ~11–12 micro */
-  --step-0:  clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem);  /* ~13–14 body  */
-  --step-1:  clamp(0.9375rem, 0.89rem + 0.24vw, 1rem);      /* ~15–16       */
-  --step-2:  clamp(1.125rem, 1.05rem + 0.36vw, 1.3125rem);  /* ~18–21       */
-  --step-3:  clamp(1.4375rem, 1.3rem + 0.7vw, 1.875rem);    /* ~23–30       */
-  --step-4:  clamp(1.875rem, 1.6rem + 1.4vw, 2.75rem);      /* ~30–44       */
-  --step-5:  clamp(2.375rem, 1.9rem + 2.4vw, 3.5rem);       /* hero         */
-  --step-6:  clamp(2.75rem, 2.1rem + 3.6vw, 4.75rem);       /* landing hero */
-
-  /* Spacing rhythm — panel-internal spacing (px-3/py-2 etc.) already sits on
-     Tailwind's native 4px scale, which these tokens duplicated 1:1, so that
-     tier was dropped. What's left are the two non-standard values used for
-     rhythm *between* major regions (hero content stack, section gaps),
-     where a fixed value reads more intentional than Tailwind's nearest step. */
-  --space-5: 1.5rem;
-  --space-6: 2.25rem;
-  --space-7: 4rem;
-
-  /* Elevation — soft, low-contrast, premium (no hard neon shadows). */
-  --shadow-1: inset 0 1px 0 rgba(255,255,255,0.03), 0 8px 24px -18px rgba(0,0,0,0.8);
-  --shadow-2: inset 0 1px 0 rgba(255,255,255,0.06), 0 18px 48px -22px rgba(0,0,0,0.9);
-}
-
-html, body { height: 100%; }
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 body {
-  background-color: var(--bg);
-  color: var(--text);
+  background: var(--color-bg);
+  color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--step-0);
-  position: relative;
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-/* Quiet, premium field: two soft radial washes fading to the base tone.
-   No dotted grid, no neon glow — just enough depth to keep large dark
-   surfaces from feeling flat. Lives on a fixed pseudo-element so it never
-   clips real content, the same reason the old dotted grid used one. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 50% at 50% -8%, rgba(108,99,255,0.10), transparent 65%),
-    radial-gradient(45% 40% at 88% 8%, rgba(108,99,255,0.05), transparent 70%),
-    var(--bg);
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+::selection { background: var(--color-ink); color: var(--color-bg); }
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-line px-3 py-1.5 font-semibold transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-main { @apply border-ink bg-ink text-bg hover:opacity-90; }
+  .input {
+    @apply min-h-9 w-full min-w-0 rounded-[3px] border border-line bg-bg px-2 py-1 hover:border-muted;
+  }
+  .kbd { @apply font-mono text-xs opacity-65 max-md:hidden; }
 }
-
-/* Fluid type-scale utilities. */
-.text-step--1 { font-size: var(--step--1); }
-.text-step-0  { font-size: var(--step-0); }
-.text-step-1  { font-size: var(--step-1); }
-.text-step-2  { font-size: var(--step-2); }
-.text-step-3  { font-size: var(--step-3); line-height: 1.2; }
-.text-step-4  { font-size: var(--step-4); line-height: 1.12; }
-.text-step-5  { font-size: var(--step-5); line-height: 1.05; }
-.text-step-6  { font-size: var(--step-6); line-height: 1.02; letter-spacing: -0.02em; }
-
-/* Soft brand wash behind the in-app hero — subtler than the landing field,
-   never a decorative focal point. */
-.glow {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(38% 32% at 50% 20%, rgba(108,99,255,0.08), transparent 70%);
-  filter: blur(8px);
-}
-
-.panel {
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-1);
-}
-
-/* The focus surface — WorkPane — sits visually above the source pane. */
-.panel-raised {
-  background: linear-gradient(180deg, var(--panel-raised), var(--panel-2));
-  border: 1px solid var(--border-bright);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-2);
-}
-
-/* The source pane recedes so the eye lands on the work first. */
-.panel-recessed {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-1);
-}
-
-.focusable:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* Code-assemble fallback (used when GSAP/JS unavailable). */
-@keyframes assemble { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.assemble { animation: assemble 220ms ease-out; }
-
-/* Calm scanning sweep for the extraction progress card. */
-@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(400%); } }
-.scanline { animation: scan 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-
-/* Slow ambient drift for landing-page decorative surfaces. */
-@keyframes drift { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(0,-2%,0) scale(1.03); } }
-.drift { animation: drift 14s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .assemble { animation: none; }
-  .scanline { animation: none; opacity: 0; }
-  .drift { animation: none; }
-  .glow { filter: none; }
+  * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Bits the map does not describe. */
+.hatched { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--color-line) 4px 5px); }

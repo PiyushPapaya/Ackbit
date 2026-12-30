@@ -1,8 +1,8 @@
 {
-  "name": "chipr",
+  "name": "ackbit",
   "version": "0.1.0",
   "private": true,
-  "description": "Turn a sensor datasheet PDF into a verified register map and a working, page-cited C driver. LLM extraction + schema-validated, deterministic code generation.",
+  "description": "Turn a sensor datasheet PDF into a register map you can check and a C driver. LLM extraction + schema-validated, deterministic code generation.",
   "keywords": [
     "embedded",
     "firmware",
@@ -29,20 +29,18 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "benchmark": "vitest run --config bench/vitest.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.106.0",
-    "@supabase/supabase-js": "^2.108.2",
     "@vercel/analytics": "^2.0.1",
-    "framer-motion": "^12.42.0",
-    "gsap": "^3.15.0",
     "jszip": "^3.10.1",
     "next": "16.2.9",
     "openai": "^6.45.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "react-dropzone": "^15.0.0",
     "shiki": "^4.3.0",
     "zod": "^4.4.3"
   },

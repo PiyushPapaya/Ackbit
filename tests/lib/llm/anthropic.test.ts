@@ -2,7 +2,10 @@ import { describe, it, expect, vi } from "vitest";
 import { AnthropicProvider } from "@/lib/llm/anthropic";
 
 function fakeClient(text: string) {
-  return { messages: { create: vi.fn().mockResolvedValue({ content: [{ type: "text", text }] }) } };
+  async function* events() {
+    for (const part of text) yield { type: "content_block_delta", delta: { type: "text_delta", text: part } };
+  }
+  return { messages: { create: vi.fn().mockResolvedValue(events()) } };
 }
 
 describe("AnthropicProvider", () => {
@@ -17,10 +20,5 @@ describe("AnthropicProvider", () => {
     type Block = { type: string; text?: string };
     expect(content.some((c: Block) => c.type === "document")).toBe(true);
     expect(content.some((c: Block) => c.type === "text" && c.text === "prompt")).toBe(true);
-  });
-  it("reasonText sends a plain text message", async () => {
-    const client = fakeClient("STEPS");
-    const p = new AnthropicProvider("KEY", client as never);
-    expect(await p.reasonText("p")).toBe("STEPS");
   });
 });

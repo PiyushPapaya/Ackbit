@@ -1,0 +1,1108 @@
+{
+  "device": {
+    "name": "BME280",
+    "vendor": "Bosch Sensortec",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x76",
+      "0x77"
+    ],
+    "word_size_bits": 8,
+    "byte_order": null
+  },
+  "registers": [
+    {
+      "name": "calib00",
+      "address": "0x88",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib01",
+      "address": "0x89",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib02",
+      "address": "0x8A",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib03",
+      "address": "0x8B",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib04",
+      "address": "0x8C",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib05",
+      "address": "0x8D",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib06",
+      "address": "0x8E",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib07",
+      "address": "0x8F",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib08",
+      "address": "0x90",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib09",
+      "address": "0x91",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib10",
+      "address": "0x92",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib11",
+      "address": "0x93",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib12",
+      "address": "0x94",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib13",
+      "address": "0x95",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib14",
+      "address": "0x96",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib15",
+      "address": "0x97",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib16",
+      "address": "0x98",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib17",
+      "address": "0x99",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib18",
+      "address": "0x9A",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib19",
+      "address": "0x9B",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib20",
+      "address": "0x9C",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib21",
+      "address": "0x9D",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib22",
+      "address": "0x9E",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib23",
+      "address": "0x9F",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib24",
+      "address": "0xA0",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib25",
+      "address": "0xA1",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib00..calib25 0x88…0xA1"
+      },
+      "fields": []
+    },
+    {
+      "name": "id",
+      "address": "0xD0",
+      "access": "RO",
+      "reset_value": "0x60",
+      "description": "Chip identification number.",
+      "source": {
+        "page": 27,
+        "section": "5.4.1",
+        "quote": "id 0xD0"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xD0 chip_id[7:0] 0x60"
+      }
+    },
+    {
+      "name": "reset",
+      "address": "0xE0",
+      "access": "WO",
+      "reset_value": "0x00",
+      "description": "Write 0xB6 to reset. Other values have no effect.",
+      "source": {
+        "page": 27,
+        "section": "5.4.2",
+        "quote": "reset 0xE0"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xE0 reset[7:0] 0x00"
+      }
+    },
+    {
+      "name": "calib26",
+      "address": "0xE1",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib27",
+      "address": "0xE2",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib28",
+      "address": "0xE3",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib29",
+      "address": "0xE4",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib30",
+      "address": "0xE5",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib31",
+      "address": "0xE6",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib32",
+      "address": "0xE7",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib33",
+      "address": "0xE8",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib34",
+      "address": "0xE9",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib35",
+      "address": "0xEA",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib36",
+      "address": "0xEB",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib37",
+      "address": "0xEC",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib38",
+      "address": "0xED",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib39",
+      "address": "0xEE",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib40",
+      "address": "0xEF",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "calib41",
+      "address": "0xF0",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Factory calibration data.",
+      "source": {
+        "page": 27,
+        "section": "5.3",
+        "quote": "calib26..calib41 0xE1…0xF0"
+      },
+      "fields": []
+    },
+    {
+      "name": "ctrl_hum",
+      "address": "0xF2",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Humidity oversampling. Takes effect after a write to ctrl_meas.",
+      "source": {
+        "page": 27,
+        "section": "5.4.3",
+        "quote": "ctrl_hum 0xF2"
+      },
+      "fields": [
+        {
+          "name": "osrs_h",
+          "bits": "2:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Humidity oversampling",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "skipped"
+            },
+            {
+              "value": "0x1",
+              "name": "x1"
+            },
+            {
+              "value": "0x2",
+              "name": "x2"
+            },
+            {
+              "value": "0x3",
+              "name": "x4"
+            },
+            {
+              "value": "0x4",
+              "name": "x8"
+            },
+            {
+              "value": "0x5",
+              "name": "x16"
+            }
+          ],
+          "source": {
+            "page": 28,
+            "quote": "Bit 2, 1, 0 osrs_h[2:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 27,
+        "quote": "ctrl_hum 0xF2 osrs_h[2:0] 0x00"
+      }
+    },
+    {
+      "name": "status",
+      "address": "0xF3",
+      "access": "RO",
+      "reset_value": "0x00",
+      "description": "Device status.",
+      "source": {
+        "page": 28,
+        "section": "5.4.4",
+        "quote": "Register 0xF3 “status”"
+      },
+      "fields": [
+        {
+          "name": "measuring",
+          "bits": "3",
+          "access": "RO",
+          "reset": "0",
+          "description": "A conversion is running",
+          "source": {
+            "page": 28,
+            "quote": "Bit 3 measuring[0]"
+          }
+        },
+        {
+          "name": "im_update",
+          "bits": "0",
+          "access": "RO",
+          "reset": "0",
+          "description": "Calibration data is being copied",
+          "source": {
+            "page": 28,
+            "quote": "Bit 0 im_update[0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 27,
+        "quote": "status 0xF3 measuring[0] im_update[0] 0x00"
+      }
+    },
+    {
+      "name": "ctrl_meas",
+      "address": "0xF4",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Temperature and pressure oversampling, sensor mode.",
+      "source": {
+        "page": 28,
+        "section": "5.4.5",
+        "quote": "Register 0xF4 “ctrl_meas”"
+      },
+      "fields": [
+        {
+          "name": "osrs_t",
+          "bits": "7:5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Temperature oversampling",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "skipped"
+            },
+            {
+              "value": "0x1",
+              "name": "x1"
+            },
+            {
+              "value": "0x2",
+              "name": "x2"
+            },
+            {
+              "value": "0x3",
+              "name": "x4"
+            },
+            {
+              "value": "0x4",
+              "name": "x8"
+            },
+            {
+              "value": "0x5",
+              "name": "x16"
+            }
+          ],
+          "source": {
+            "page": 29,
+            "quote": "Bit 7, 6, 5 osrs_t[2:0]"
+          }
+        },
+        {
+          "name": "osrs_p",
+          "bits": "4:2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Pressure oversampling",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "skipped"
+            },
+            {
+              "value": "0x1",
+              "name": "x1"
+            },
+            {
+              "value": "0x2",
+              "name": "x2"
+            },
+            {
+              "value": "0x3",
+              "name": "x4"
+            },
+            {
+              "value": "0x4",
+              "name": "x8"
+            },
+            {
+              "value": "0x5",
+              "name": "x16"
+            }
+          ],
+          "source": {
+            "page": 29,
+            "quote": "Bit 4, 3, 2 osrs_p[2:0]"
+          }
+        },
+        {
+          "name": "mode",
+          "bits": "1:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Sensor mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "sleep"
+            },
+            {
+              "value": "0x1",
+              "name": "forced"
+            },
+            {
+              "value": "0x3",
+              "name": "normal"
+            }
+          ],
+          "source": {
+            "page": 29,
+            "quote": "Bit 1, 0 mode[1:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 27,
+        "quote": "ctrl_meas 0xF4 osrs_t[2:0] osrs_p[2:0] mode[1:0] 0x00"
+      }
+    },
+    {
+      "name": "config",
+      "address": "0xF5",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Standby time, filter and SPI interface. Writes may be ignored in normal mode.",
+      "source": {
+        "page": 30,
+        "section": "5.4.6",
+        "quote": "Register 0xF5 “config”"
+      },
+      "fields": [
+        {
+          "name": "t_sb",
+          "bits": "7:5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Standby time in normal mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "0_5ms"
+            },
+            {
+              "value": "0x1",
+              "name": "62_5ms"
+            },
+            {
+              "value": "0x2",
+              "name": "125ms"
+            },
+            {
+              "value": "0x3",
+              "name": "250ms"
+            },
+            {
+              "value": "0x4",
+              "name": "500ms"
+            },
+            {
+              "value": "0x5",
+              "name": "1000ms"
+            },
+            {
+              "value": "0x6",
+              "name": "10ms"
+            },
+            {
+              "value": "0x7",
+              "name": "20ms"
+            }
+          ],
+          "source": {
+            "page": 30,
+            "quote": "Bit 7, 6, 5 t_sb[2:0]"
+          }
+        },
+        {
+          "name": "filter",
+          "bits": "4:2",
+          "access": "RW",
+          "reset": "0",
+          "description": "IIR filter coefficient",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "off"
+            },
+            {
+              "value": "0x1",
+              "name": "2"
+            },
+            {
+              "value": "0x2",
+              "name": "4"
+            },
+            {
+              "value": "0x3",
+              "name": "8"
+            },
+            {
+              "value": "0x4",
+              "name": "16"
+            }
+          ],
+          "source": {
+            "page": 30,
+            "quote": "Bit 4, 3, 2 filter[2:0]"
+          }
+        },
+        {
+          "name": "spi3w_en",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "3-wire SPI",
+          "source": {
+            "page": 30,
+            "quote": "Bit 0 spi3w_en[0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 27,
+        "quote": "config 0xF5 t_sb[2:0] filter[2:0] spi3w_en[0] 0x00"
+      }
+    },
+    {
+      "name": "press_msb",
+      "address": "0xF7",
+      "access": "RO",
+      "reset_value": "0x80",
+      "description": "Raw pressure, bits 19:12.",
+      "source": {
+        "page": 30,
+        "section": "5.4.7",
+        "quote": "Register 0xF7…0xF9 “press” (_msb, _lsb, _xlsb)"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xF7 press_msb<7:0> 0x80"
+      }
+    },
+    {
+      "name": "press_lsb",
+      "address": "0xF8",
+      "access": "RO",
+      "reset_value": "0x00",
+      "description": "Raw pressure, bits 11:4.",
+      "source": {
+        "page": 31,
+        "section": "5.4.7",
+        "quote": "0xF8 press_lsb[7:0]"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xF8 press_lsb<7:0> 0x00"
+      }
+    },
+    {
+      "name": "press_xlsb",
+      "address": "0xF9",
+      "access": "RO",
+      "reset_value": "0x00",
+      "description": "Raw pressure, bits 3:0.",
+      "source": {
+        "page": 31,
+        "section": "5.4.7",
+        "quote": "0xF9 (bit 7, 6, 5, 4) press_xlsb[3:0]"
+      },
+      "fields": [
+        {
+          "name": "press_xlsb",
+          "bits": "7:4",
+          "access": "RO",
+          "reset": "0",
+          "description": "",
+          "source": {
+            "page": 31,
+            "quote": "0xF9 (bit 7, 6, 5, 4) press_xlsb[3:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xF9 press_xlsb<7:4> 0"
+      }
+    },
+    {
+      "name": "temp_msb",
+      "address": "0xFA",
+      "access": "RO",
+      "reset_value": "0x80",
+      "description": "Raw temperature, bits 19:12.",
+      "source": {
+        "page": 31,
+        "section": "5.4.8",
+        "quote": "0xFA temp_msb[7:0]"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xFA temp_msb<7:0> 0x80"
+      }
+    },
+    {
+      "name": "temp_lsb",
+      "address": "0xFB",
+      "access": "RO",
+      "reset_value": "0x00",
+      "description": "Raw temperature, bits 11:4.",
+      "source": {
+        "page": 31,
+        "section": "5.4.8",
+        "quote": "0xFB temp_lsb[7:0]"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xFB temp_lsb<7:0> 0x00"
+      }
+    },
+    {
+      "name": "temp_xlsb",
+      "address": "0xFC",
+      "access": "RO",
+      "reset_value": "0x00",
+      "description": "Raw temperature, bits 3:0.",
+      "source": {
+        "page": 31,
+        "section": "5.4.8",
+        "quote": "0xFC (bit 7, 6, 5, 4) temp_xlsb[3:0]"
+      },
+      "fields": [
+        {
+          "name": "temp_xlsb",
+          "bits": "7:4",
+          "access": "RO",
+          "reset": "0",
+          "description": "",
+          "source": {
+            "page": 31,
+            "quote": "0xFC (bit 7, 6, 5, 4) temp_xlsb[3:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xFC temp_xlsb<7:4> 0"
+      }
+    },
+    {
+      "name": "hum_msb",
+      "address": "0xFD",
+      "access": "RO",
+      "reset_value": "0x80",
+      "description": "Raw humidity, bits 15:8.",
+      "source": {
+        "page": 31,
+        "section": "5.4.9",
+        "quote": "0xFD hum_msb[7:0]"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xFD hum_msb<7:0> 0x80"
+      }
+    },
+    {
+      "name": "hum_lsb",
+      "address": "0xFE",
+      "access": "RO",
+      "reset_value": "0x00",
+      "description": "Raw humidity, bits 7:0.",
+      "source": {
+        "page": 27,
+        "section": "5.4.9",
+        "quote": "hum_lsb 0xFE"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 27,
+        "quote": "0xFE hum_lsb<7:0> 0x00"
+      }
+    }
+  ],
+  "init_hints": [
+    "The measured values are raw. Use the calibration data and the compensation formulas in chapter 4."
+  ],
+  "init_steps": [
+    {
+      "op": "write",
+      "register": "reset",
+      "value": "0xB6",
+      "note": "soft reset",
+      "source": {
+        "page": 27
+      }
+    },
+    {
+      "op": "delay",
+      "ms": 2,
+      "note": "start-up time",
+      "source": {
+        "page": 8
+      }
+    },
+    {
+      "op": "poll",
+      "register": "status",
+      "field": "im_update",
+      "value": "0x0",
+      "timeout_ms": 10,
+      "note": "calibration data is copied after reset",
+      "source": {
+        "page": 28
+      }
+    }
+  ],
+  "device_detected": true
+}

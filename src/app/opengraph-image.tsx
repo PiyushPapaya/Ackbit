@@ -1,51 +1,28 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Chipr: turn a sensor datasheet into a working, cited C driver";
+export const alt = "Ackbit: check a C driver against its datasheet";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Branded social card — mirrors the in-app lab-instrument aesthetic.
+const FIELDS: [string, number][] = [["HIGH", 1], ["LOW", 1], ["RDY", 1], ["BUSY", 1], ["MOD", 2], ["CONV", 3], ["AVG", 2], ["T/nA", 1], ["POL", 1], ["DR", 1], ["RST", 1], ["", 1]];
+
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%", height: "100%", display: "flex", flexDirection: "column",
-          justifyContent: "space-between", backgroundColor: "#0b0b0e", color: "#f3f3f6",
-          padding: 72, fontFamily: "sans-serif",
-          backgroundImage: "radial-gradient(circle at 78% 30%, rgba(108,99,255,0.18), transparent 45%)",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 9, background: "#131316", border: "1px solid #313138", display: "flex" }} />
-          <div style={{ display: "flex", fontSize: 30, fontWeight: 600, letterSpacing: -0.5 }}>
-            <span>Chi</span><span style={{ color: "#8a82ff" }}>pr</span>
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 22, color: "#8c8c96", fontFamily: "monospace", letterSpacing: 4 }}>
-            DATASHEET → C DRIVER
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0 18px", fontSize: 66, fontWeight: 700, lineHeight: 1.08, maxWidth: 1000 }}>
-            <span>Turn a sensor datasheet</span>
-            <span>into a</span>
-            <span style={{ color: "#8a82ff" }}>working C driver.</span>
-          </div>
-          <div style={{ fontSize: 28, color: "#8c8c96", maxWidth: 900, lineHeight: 1.35 }}>
-            Verify the extracted register map, then generate header, driver, and a cited init sequence.
-          </div>
-        </div>
-
-        <div style={{ display: "flex", gap: 28, fontSize: 22, color: "#8c8c96", fontFamily: "monospace" }}>
-          <span>schema-validated</span>
-          <span style={{ color: "#313138" }}>·</span>
-          <span>page-cited</span>
-          <span style={{ color: "#313138" }}>·</span>
-          <span>deterministic codegen</span>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f4f5f3", color: "#16201c", padding: 72 }}>
+        <div style={{ fontSize: 36, fontWeight: 700 }}>Ackbit</div>
+        <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, maxWidth: 900 }}>Check a C driver against its datasheet</div>
+        <div style={{ display: "flex", border: "2px solid #16201c", height: 110 }}>
+          {FIELDS.map(([name, bits], i) => (
+            <div key={i} style={{
+              flexGrow: bits, flexBasis: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20,
+              borderLeft: i ? "2px solid #16201c" : "none",
+              ...(name === "AVG" && { background: "#16201c", color: "#f4f5f3" }),
+            }}>{name}</div>
+          ))}
         </div>
       </div>
     ),
-    { ...size }
+    size,
   );
 }

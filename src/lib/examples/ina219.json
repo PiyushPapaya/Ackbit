@@ -1,0 +1,405 @@
+{
+  "device": {
+    "name": "INA219",
+    "vendor": "Texas Instruments",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43",
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F"
+    ],
+    "word_size_bits": 16,
+    "byte_order": "big"
+  },
+  "registers": [
+    {
+      "name": "Configuration",
+      "address": "0x00",
+      "access": "RW",
+      "reset_value": "0x399F",
+      "description": "Bus range, gain, ADC settings and operating mode.",
+      "source": {
+        "page": 19,
+        "section": "8.6.2.1",
+        "quote": "Configuration Register (address = 00h) [reset = 399Fh]"
+      },
+      "fields": [
+        {
+          "name": "RST",
+          "bits": "15",
+          "access": "RW",
+          "reset": "0",
+          "description": "Write 1 to reset. Clears itself",
+          "source": {
+            "page": 19,
+            "quote": "RST"
+          }
+        },
+        {
+          "name": "BRNG",
+          "bits": "13",
+          "access": "RW",
+          "reset": "1",
+          "description": "Bus voltage range",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "16V"
+            },
+            {
+              "value": "0x1",
+              "name": "32V"
+            }
+          ],
+          "source": {
+            "page": 19,
+            "quote": "BRNG"
+          }
+        },
+        {
+          "name": "PG",
+          "bits": "12:11",
+          "access": "RW",
+          "reset": "0b11",
+          "description": "Shunt voltage range",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "40mV"
+            },
+            {
+              "value": "0x1",
+              "name": "80mV"
+            },
+            {
+              "value": "0x2",
+              "name": "160mV"
+            },
+            {
+              "value": "0x3",
+              "name": "320mV"
+            }
+          ],
+          "source": {
+            "page": 19,
+            "quote": "PG1"
+          }
+        },
+        {
+          "name": "BADC",
+          "bits": "10:7",
+          "access": "RW",
+          "reset": "0b0011",
+          "description": "Bus ADC resolution or averaging, see table 5",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "9bit"
+            },
+            {
+              "value": "0x1",
+              "name": "10bit"
+            },
+            {
+              "value": "0x2",
+              "name": "11bit"
+            },
+            {
+              "value": "0x3",
+              "name": "12bit"
+            },
+            {
+              "value": "0x9",
+              "name": "2_samples"
+            },
+            {
+              "value": "0xa",
+              "name": "4_samples"
+            },
+            {
+              "value": "0xb",
+              "name": "8_samples"
+            },
+            {
+              "value": "0xc",
+              "name": "16_samples"
+            },
+            {
+              "value": "0xd",
+              "name": "32_samples"
+            },
+            {
+              "value": "0xe",
+              "name": "64_samples"
+            },
+            {
+              "value": "0xf",
+              "name": "128_samples"
+            }
+          ],
+          "source": {
+            "page": 19,
+            "quote": "BADC"
+          }
+        },
+        {
+          "name": "SADC",
+          "bits": "6:3",
+          "access": "RW",
+          "reset": "0b0011",
+          "description": "Shunt ADC resolution or averaging, see table 5",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "9bit"
+            },
+            {
+              "value": "0x1",
+              "name": "10bit"
+            },
+            {
+              "value": "0x2",
+              "name": "11bit"
+            },
+            {
+              "value": "0x3",
+              "name": "12bit"
+            },
+            {
+              "value": "0x9",
+              "name": "2_samples"
+            },
+            {
+              "value": "0xa",
+              "name": "4_samples"
+            },
+            {
+              "value": "0xb",
+              "name": "8_samples"
+            },
+            {
+              "value": "0xc",
+              "name": "16_samples"
+            },
+            {
+              "value": "0xd",
+              "name": "32_samples"
+            },
+            {
+              "value": "0xe",
+              "name": "64_samples"
+            },
+            {
+              "value": "0xf",
+              "name": "128_samples"
+            }
+          ],
+          "source": {
+            "page": 19,
+            "quote": "SADC"
+          }
+        },
+        {
+          "name": "MODE",
+          "bits": "2:0",
+          "access": "RW",
+          "reset": "0b111",
+          "description": "Operating mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "power_down"
+            },
+            {
+              "value": "0x1",
+              "name": "shunt_triggered"
+            },
+            {
+              "value": "0x2",
+              "name": "bus_triggered"
+            },
+            {
+              "value": "0x3",
+              "name": "shunt_bus_triggered"
+            },
+            {
+              "value": "0x4",
+              "name": "adc_off"
+            },
+            {
+              "value": "0x5",
+              "name": "shunt_continuous"
+            },
+            {
+              "value": "0x6",
+              "name": "bus_continuous"
+            },
+            {
+              "value": "0x7",
+              "name": "shunt_bus_continuous"
+            }
+          ],
+          "source": {
+            "page": 19,
+            "quote": "MODE"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 19,
+        "quote": "Configuration Register (address = 00h) [reset = 399Fh]"
+      }
+    },
+    {
+      "name": "Shunt_Voltage",
+      "address": "0x01",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Shunt voltage, two's complement, 10 µV per LSB.",
+      "source": {
+        "page": 20,
+        "quote": "Shunt Voltage Register (address = 01h)"
+      },
+      "fields": []
+    },
+    {
+      "name": "Bus_Voltage",
+      "address": "0x02",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Bus voltage and conversion flags.",
+      "source": {
+        "page": 23,
+        "section": "8.6.3.2",
+        "quote": "Bus Voltage Register (address = 02h)"
+      },
+      "fields": [
+        {
+          "name": "BD",
+          "bits": "15:3",
+          "access": "RO",
+          "reset": "",
+          "description": "Bus voltage, 4 mV per LSB",
+          "source": {
+            "page": 23,
+            "quote": "BD9"
+          }
+        },
+        {
+          "name": "CNVR",
+          "bits": "1",
+          "access": "RO",
+          "reset": "",
+          "description": "Conversion ready",
+          "source": {
+            "page": 23,
+            "quote": "CNVR"
+          }
+        },
+        {
+          "name": "OVF",
+          "bits": "0",
+          "access": "RO",
+          "reset": "",
+          "description": "Power or current calculation out of range",
+          "source": {
+            "page": 23,
+            "quote": "OVF"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Power",
+      "address": "0x03",
+      "access": "RO",
+      "reset_value": "0x0000",
+      "description": "Power. Scale depends on the calibration register.",
+      "source": {
+        "page": 23,
+        "section": "8.6.3.3",
+        "quote": "Power Register (address = 03h) [reset = 00h]"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 23,
+        "quote": "Power Register (address = 03h) [reset = 00h]"
+      }
+    },
+    {
+      "name": "Current",
+      "address": "0x04",
+      "access": "RO",
+      "reset_value": "0x0000",
+      "description": "Current, two's complement. Scale depends on the calibration register.",
+      "source": {
+        "page": 23,
+        "section": "8.6.3.4",
+        "quote": "Current Register (address = 04h) [reset = 00h]"
+      },
+      "fields": [],
+      "reset_source": {
+        "page": 23,
+        "quote": "Current Register (address = 04h) [reset = 00h]"
+      }
+    },
+    {
+      "name": "Calibration",
+      "address": "0x05",
+      "access": "RW",
+      "reset_value": "0x0000",
+      "description": "Current and power calibration.",
+      "source": {
+        "page": 23,
+        "section": "8.6.4.1",
+        "quote": "Calibration Register (address = 05h) [reset = 00h]"
+      },
+      "fields": [
+        {
+          "name": "FS",
+          "bits": "15:1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Calibration value",
+          "source": {
+            "page": 24,
+            "quote": "FS9"
+          }
+        },
+        {
+          "name": "FS0",
+          "bits": "0",
+          "access": "RO",
+          "reset": "0",
+          "description": "Always 0",
+          "source": {
+            "page": 24,
+            "quote": "FS0"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 23,
+        "quote": "Calibration Register (address = 05h) [reset = 00h]"
+      }
+    }
+  ],
+  "init_hints": [
+    "Current and power read 0 until the calibration register is programmed (p18)."
+  ],
+  "init_steps": [],
+  "device_detected": true
+}

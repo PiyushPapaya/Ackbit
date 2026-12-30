@@ -3,12 +3,15 @@ import { extractRegisterMap } from "@/lib/extract/extractRegisterMap";
 import { buildExtractionPrompt } from "@/lib/extract/prompt";
 import { resolveProvider } from "@/lib/llm/registry";
 import { ProviderError } from "@/lib/llm/errors";
-import { saveExtraction } from "@/lib/supabase/extractions";
+import { createRateLimiter } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 const MAX_BYTES = 25 * 1024 * 1024; // ~25MB guardrail
+
+// Only requests that spend the server's own keys are limited.
+const allowServerKey = createRateLimiter(5, 60 * 60 * 1000);
 
 export async function POST(req: NextRequest) {
   const form = await req.formData();
@@ -20,7 +23,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "PDF too large (max ~25MB / ~120 pages)." }, { status: 413 });
   }
   const provider = (form.get("provider") as string) || undefined;
-  const apiKey = (form.get("apiKey") as string) || undefined;
+  const apiKey = (form.get("apiKey") as string)?.trim() || undefined;
+
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
+  if (!apiKey && !allowServerKey(ip)) {
+    return NextResponse.json(
+      { error: "Limit of 5 datasheets per hour reached. Add your own API key in settings to continue." },
+      { status: 429 },
+    );
+  }
 
   // Resolve the provider up front so key/config errors return a clean HTTP error
   // (not a mid-stream event the client has to special-case).
@@ -76,9 +87,7 @@ export async function POST(req: NextRequest) {
           send({ phase: "error", device_detected: false,
             error: "This doesn't look like a single-chip I2C/SPI sensor datasheet." });
         } else {
-          let id: string | null = null;
-          try { id = await saveExtraction(result.map); } catch { /* persistence is best-effort */ }
-          send({ phase: "done", id, map: result.map });
+          send({ phase: "done", map: result.map });
         }
       } catch (e) {
         const error = e instanceof ProviderError ? e.userMessage : "Extraction failed unexpectedly.";
