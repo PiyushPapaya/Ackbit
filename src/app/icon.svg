@@ -1,7 +1,5 @@
 <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="3" fill="#16201c"/>
-  <!-- eight data bits, then the acknowledge bit -->
-  <path d="M5 11h16v10H5z" fill="none" stroke="#f4f5f3" stroke-width="2"/>
-  <path d="M9 11v10M13 11v10M17 11v10" stroke="#f4f5f3" stroke-width="1"/>
-  <rect x="21" y="10" width="7" height="12" fill="#f4f5f3"/>
+  <style>path { stroke: #12151c } @media (prefers-color-scheme: dark) { path { stroke: #eef0f4 } }</style>
+  <!-- the data line during the ninth clock pulse: high, pulled low, high again -->
+  <path d="M2.5 9H9l5 14 9-14h6.5" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

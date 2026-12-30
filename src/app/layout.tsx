@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { Source_Code_Pro, Source_Sans_3 } from "next/font/google";
+import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const sans = Source_Sans_3({
-  variable: "--font-source-sans",
+const sans = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
 });
 
-const mono = Source_Code_Pro({
-  variable: "--font-source-code",
+const mono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
 const SITE_URL = "https://chipr.vercel.app";
 const DESCRIPTION =
-  "Drop a sensor datasheet PDF. Ackbit extracts the register map with page references, you check it, and fixed templates generate a C header and driver.";
+  "Ackbit reads the datasheet of an I²C or SPI chip and proposes a register map with a quote behind each value. You approve it, then download the C driver.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ackbit · datasheet → C driver",
+    default: "Ackbit: see the datasheet line behind every value",
     template: "%s · Ackbit",
   },
   description: DESCRIPTION,
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Ackbit",
-    title: "Ackbit · datasheet → C driver",
+    title: "Ackbit: see the datasheet line behind every value",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ackbit · datasheet → C driver",
+    title: "Ackbit: see the datasheet line behind every value",
     description: DESCRIPTION,
   },
 };

@@ -4,7 +4,7 @@
 
 # Ackbit
 
-**Turn a sensor datasheet PDF into a register map you can check and a C driver.**
+**See the datasheet line behind every value. Then download the C driver.**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-chipr.vercel.app-3ddc91?style=flat-square)](https://chipr.vercel.app)
 &nbsp;
@@ -52,13 +52,15 @@ reference manuals.
   It does not prove the bit position, so compare that yourself.
 - **Checks without a model.** A [validator](src/lib/validate/validateMap.ts) finds overlapping fields,
   duplicate addresses, values that do not fit and impossible init steps. Errors block the code.
-- **Review by keyboard.** `N` next, `P` previous, `A` approve, `E` edit, `/` search, `Ctrl+Z` undo.
-  Errors come first, then values without evidence.
+- **One fact, three places.** Select a bit field, and the same yellow marks the field, its passage in the
+  datasheet and its lines in the generated C.
+- **Review by keyboard.** `N` next, `P` previous, `A` approve, `E` edit, arrow keys for bit fields, `/` search,
+  `Ctrl+Z` undo, `Ctrl+K` for every command, `?` for this list. Errors come first, then values without evidence.
 - **Same map, same code.** All C is built by pure [template functions](src/lib/generate/) in your browser.
 - **Compiled in tests.** Generated C is built with `-std=c99 -Wall -Wextra -Werror` and run against
   a mock bus, for 8-, 16-, 24- and 32-bit registers in both byte orders.
 - **Your work stays in the browser.** It is saved after each edit. The download contains the map as
-  JSON, which you can open again later.
+  JSON, which you can open again later. "Save map as JSON" in the command menu does this at any time.
 
 ---
 
@@ -72,7 +74,8 @@ reference manuals.
 |---|---|
 | <img src="docs/media/extract-progress.png" alt="Progress of an extraction" /> | <img src="docs/media/hero-mobile.png" alt="Review on a phone" width="280" /> |
 
-> The screenshots show the prepared [TI TMP117](https://www.ti.com/product/TMP117) example.
+> The screenshots show the prepared [TI TMP117](https://www.ti.com/product/TMP117) example. The extraction
+> was recorded with simulated server events.
 
 ---
 
@@ -149,7 +152,7 @@ src/
 │  ├─ api/extract/      # SSE streaming extraction route
 │  ├─ opengraph-image   # branded social card
 │  └─ page.tsx          # client state machine (stage, map, files)
-├─ components/          # Landing, Review and its panes
+├─ components/          # Landing, Extraction, Review and its panes
 └─ lib/
    ├─ schema/           # the register map
    ├─ extract/          # PDF → validated map (with one retry)

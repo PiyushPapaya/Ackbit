@@ -1,20 +1,47 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-source-sans);
-  --font-mono: var(--font-source-code);
-  --color-bg: light-dark(#f4f5f3, #141816);
-  --color-panel: light-dark(#e9ebe7, #1c211f);
-  --color-select: light-dark(#dce3dc, #29312d);
-  --color-line: light-dark(#c5cbc6, #37403b);
-  --color-ink: light-dark(#16201c, #e9eeea);
-  --color-muted: light-dark(#55605b, #9aa69f);
-  /* Status only. Nothing else in the interface is coloured. */
-  --color-ok: light-dark(#17693f, #74c998);
-  --color-warn: light-dark(#805300, #e8b45c);
-  --color-error: light-dark(#b3261e, #ff9389);
+  --font-sans: var(--font-hanken);
+  --font-mono: var(--font-jetbrains);
+  --color-bg: light-dark(#f7f8fa, #0d0f14);
+  --color-panel: light-dark(#ffffff, #14171e);
+  --color-raised: light-dark(#eceef2, #1d212b);
+  --color-ink: light-dark(#12151c, #eef0f4);
+  --color-muted: light-dark(#5a6170, #98a0b0);
+  /* Hairlines give structure. Controls need 3:1 against their surface. */
+  --color-line: light-dark(#e1e4ea, #252a35);
+  --color-control: light-dark(#868d9c, #687081);
+  --color-ok: light-dark(#0b7a4b, #4cc38a);
+  --color-warn: light-dark(#b04a00, #ff9a52);
+  --color-error: light-dark(#c0212f, #ff7b82);
+  /* Only for the proof link: a bit field, its passage in the datasheet and its lines of C. */
+  --color-proof: #ffd83b;
+  --color-proof-weak: light-dark(#fff1ae, #4a4320);
+  --color-on-proof: #12151c;
+  --color-code-type: light-dark(#2f55a4, #93b4f5);
+  --color-code-number: light-dark(#8a3a78, #de9fd0);
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --animate-enter: enter 160ms var(--ease-out);
+  --animate-dip: dip 200ms var(--ease-out);
+  @keyframes enter { from { opacity: 0.4; transform: translateX(8px); } }
+  @keyframes dip { 40% { transform: translateY(4px); } }
 }
 
+html { scroll-behavior: smooth; }
 :root { color-scheme: light dark; }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -23,27 +50,57 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
 }
 
-:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+* { scrollbar-width: thin; scrollbar-color: var(--color-control) transparent; }
 ::selection { background: var(--color-ink); color: var(--color-bg); }
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  button, summary, select, label:has(input[type="file"], input[type="checkbox"]) { cursor: pointer; }
+  .font-mono, pre, code, kbd { font-variant-ligatures: none; }
+}
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-line px-3 py-1.5 font-semibold transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-8 shrink-0 items-center justify-center gap-2 rounded-control border border-control bg-panel px-3 font-semibold whitespace-nowrap transition-colors duration-100 hover:bg-raised disabled:cursor-not-allowed disabled:opacity-45 max-lg:h-11;
   }
-  .btn-main { @apply border-ink bg-ink text-bg hover:opacity-90; }
+  .btn-main { @apply border-ink bg-ink text-bg hover:bg-ink hover:opacity-85; }
+  .btn-icon { @apply w-8 px-0 max-lg:w-11; }
+  .btn-quiet { @apply border-transparent bg-transparent; }
   .input {
-    @apply min-h-9 w-full min-w-0 rounded-[3px] border border-line bg-bg px-2 py-1 hover:border-muted;
+    @apply h-8 w-full min-w-0 rounded-control border border-control bg-panel px-2 max-lg:h-11 max-lg:text-lg;
   }
-  .kbd { @apply font-mono text-xs opacity-65 max-md:hidden; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
+  .kbd { @apply font-mono text-[11px] font-medium opacity-70 max-lg:hidden; }
+  /* A value that reads as text and is edited in the same place. */
+  .value {
+    @apply -mx-1.5 max-w-full rounded-control border border-transparent px-1.5 text-left wrap-anywhere transition-colors duration-100 hover:border-control hover:bg-raised max-lg:min-h-11;
+  }
+  .row {
+    @apply grid h-8 w-full grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-2 rounded-control px-2 text-left transition-colors duration-100 hover:bg-raised aria-[current=true]:bg-raised aria-[current=true]:font-semibold max-lg:h-11;
+  }
+  .menu { @apply rounded-panel border border-line bg-panel text-ink shadow-[0_12px_32px_-12px_rgb(10_14_25/0.45)]; }
 }
 
 /* Bits the map does not describe. */
 .hatched { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--color-line) 4px 5px); }
+
+/* Line numbers for generated files. */
+.numbered code { counter-reset: line; }
+.numbered .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 4ch;
+  margin-right: 2ch;
+  text-align: right;
+  color: var(--color-muted);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

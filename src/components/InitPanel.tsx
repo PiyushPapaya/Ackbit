@@ -14,8 +14,8 @@ export function InitPanel({ map, onChange, onPage }: {
 }) {
   const steps = map.init_steps;
   return (
-    <div className="space-y-6">
-      <h2 className="text-2xl font-semibold">Init steps</h2>
+    <div className="max-w-3xl space-y-5">
+      <h2 className="text-2xl font-semibold tracking-tight">Init steps</h2>
       <p className="max-w-[65ch] text-muted">
         These steps are a proposal. Compare each one with the datasheet. The driver gets an init function only when
         every step in the list is approved.
@@ -32,17 +32,17 @@ export function InitPanel({ map, onChange, onPage }: {
                 {s.note && <div className="text-muted">{s.note}</div>}
                 {problems.map((p) => <div key={p} className="text-error">{p}</div>)}
                 {s.source && (
-                  <button className="cursor-pointer text-sm text-muted underline-offset-2 hover:underline" onClick={() => onPage(s.source!.page, s.source!.quote)}>
+                  <button className="text-xs text-muted underline-offset-2 hover:underline max-lg:min-h-11" onClick={() => onPage(s.source!.page, s.source!.quote)}>
                     page {s.source.page}
                   </button>
                 )}
               </div>
-              <label className="btn">
-                <input type="checkbox" checked={s.approved} disabled={problems.length > 0}
+              <label className="btn focus-within:outline-2 focus-within:outline-offset-2">
+                <input type="checkbox" className="size-4 accent-ink outline-none" checked={s.approved} disabled={problems.length > 0}
                   onChange={(e) => onChange(steps.map((x, j) => (j === i ? { ...x, approved: e.target.checked } : x)))} />
                 Approve
               </label>
-              <button className="btn" onClick={() => onChange(steps.filter((_, j) => j !== i))}>Remove</button>
+              <button className="btn btn-quiet" onClick={() => onChange(steps.filter((_, j) => j !== i))}>Remove</button>
             </li>
           );
         })}
