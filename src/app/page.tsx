@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Landing, type Progress } from "@/components/Landing";
 import { Review } from "@/components/Review";
+import { count } from "@/lib/count";
 import { openPdf, type LoadedPdf } from "@/lib/evidence/pdf";
 import { startHistory, type History } from "@/lib/review/history";
 import { parseExport, parseReview, saveReview, useSavedReview } from "@/lib/review/storage";
@@ -54,6 +55,10 @@ export default function Home() {
     try {
       const loading = openPdf(file).catch(() => null);
       const map = await extract(file, provider, apiKey, (p) => setProgress({ ...p, name: file.name }));
+      count("datasheet_extracted", map);
+      // Known only from the review this browser still holds.
+      const previous = parseReview(saved);
+      if (previous && previous.device.name !== map.device.name) count("second_chip", map);
       saveReview(map);
       open(map, await loading);
     } catch (e) {

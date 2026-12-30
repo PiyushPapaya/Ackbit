@@ -7,6 +7,7 @@ import { PdfPane, type PdfTarget } from "@/components/PdfPane";
 import { RegisterDetail } from "@/components/RegisterDetail";
 import { STATUS } from "@/components/fields";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { count } from "@/lib/count";
 import { mapEvidence, type Evidence } from "@/lib/evidence/match";
 import type { LoadedPdf } from "@/lib/evidence/pdf";
 import { generateFiles } from "@/lib/generate/generateFiles";
@@ -74,6 +75,7 @@ export function Review({ history, onHistory, pdf, onOpenPdf, pdfError, onClose }
     if (!r.approved) {
       const next = order.find((i) => i !== view && !map.registers[i].approved);
       if (next !== undefined) go(next);
+      else count("review_finished", map);
     }
   }
   function generate() {
@@ -218,7 +220,7 @@ export function Review({ history, onHistory, pdf, onOpenPdf, pdfError, onClose }
               <InitPanel map={map} onChange={(init_steps) => edit((m) => ({ ...m, init_steps }))}
                 onPage={(page, quote) => { setTarget({ page, quote }); setPane("source"); }} />
             )}
-            {view === "code" && <CodePanel files={files} zipName={`${deviceSlug(map.device.name)}-driver.zip`} />}
+            {view === "code" && <CodePanel files={files} zipName={`${deviceSlug(map.device.name)}-driver.zip`} onDownload={() => count("code_downloaded", map)} />}
           </div>
           {selected && (
             <div className="sticky bottom-0 flex gap-2 border-t border-line bg-bg px-4 py-3 sm:px-6">

@@ -7,6 +7,8 @@ import { PROVIDER_NAMES, type ProviderName } from "@/lib/llm/types";
 import { codeForRegister } from "@/lib/review/code";
 import type { RegisterMap } from "@/lib/schema/registerMap";
 
+/** The offer is shown only when there is an address to answer it. */
+const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 const REPO = "https://github.com/PiyushPapaya/Chipr";
 const PROVIDERS: Record<ProviderName, string> = { gemini: "Google Gemini", anthropic: "Anthropic Claude", openai: "OpenAI" };
 
@@ -136,6 +138,31 @@ export function Landing({ progress, error, saved, provider, apiKey, onProvider, 
             <p className="text-muted">Nothing at the moment. With the shared key you can process 5 datasheets an hour. With your own key you pay your provider directly.</p>
           </div>
         </section>
+
+        {CONTACT && (
+          <section className="grid gap-6 border border-line p-4 sm:p-6 md:grid-cols-[3fr_2fr]" id="service">
+            <div className="space-y-3">
+              <h2 className="text-2xl font-semibold">Send your datasheet, get a checked driver</h2>
+              <p className="max-w-[60ch] text-muted">
+                For one I²C or SPI chip. A person compares every register, bit field and reset value with the datasheet.
+                You get the C driver, the register map with page references, and a list of everything the datasheet leaves unclear.
+              </p>
+              <p className="max-w-[60ch] text-muted">
+                The code is compiled with all warnings as errors and run against a simulated bus. A test on real hardware
+                is included only if you send a board.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <p className="text-lg font-semibold">From €250 per chip</p>
+              <p className="text-muted">You get a fixed price and a date before any work starts. Write the part number and what you need the chip to do. Do not attach confidential files to the first email.</p>
+              <a className="btn btn-main" href={`mailto:${CONTACT}?subject=${encodeURIComponent("Driver for ")}`}>Ask for a price</a>
+            </div>
+          </section>
+        )}
+
+        <p className="text-sm text-muted">
+          This site counts page views, extractions, finished reviews and downloads, without cookies. It does not record which chip you work on.
+        </p>
       </main>
 
       <dialog ref={dialog} className="m-auto w-[calc(100%-2rem)] max-w-md border border-line bg-bg p-6 text-ink backdrop:bg-black/50">

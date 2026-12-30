@@ -10,7 +10,7 @@ function save(name: string, data: BlobPart) {
   URL.revokeObjectURL(a.href);
 }
 
-export function CodePanel({ files, zipName }: { files: GenFile[]; zipName: string }) {
+export function CodePanel({ files, zipName, onDownload }: { files: GenFile[]; zipName: string; onDownload: () => void }) {
   const [active, setActive] = useState(0);
   const [html, setHtml] = useState<{ file: GenFile; html: string } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -34,7 +34,7 @@ export function CodePanel({ files, zipName }: { files: GenFile[]; zipName: strin
         <button className="btn" onClick={() => navigator.clipboard.writeText(file.content).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>
           {copied ? "Copied" : "Copy file"}
         </button>
-        <button className="btn btn-main" onClick={async () => save(zipName, (await buildZip(files)) as BlobPart)}>Download all</button>
+        <button className="btn btn-main" onClick={async () => { save(zipName, (await buildZip(files)) as BlobPart); onDownload(); }}>Download all</button>
       </div>
       <div className="flex flex-wrap gap-2">
         {files.map((f, i) => (
