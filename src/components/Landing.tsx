@@ -137,9 +137,9 @@ export function Landing({ error, saved, provider, apiKey, onProvider, onKey, onF
         <section className="pt-24 sm:pt-32">
           <h2 className={H2}>Open a chip, no key needed</h2>
           <p className="mt-3 max-w-[62ch] text-lg text-muted">Each column is a register, each solid block a bit field.</p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[...EXAMPLES].sort((a, b) => b.registers.length - a.registers.length).map((m) => (
-              <li key={m.device.name} className={m.registers.length > 30 ? "sm:col-span-2 lg:col-span-3" : "lg:col-span-2"}>
+              <li key={m.device.name} className={m.registers.length > 50 ? "sm:col-span-2" : ""}>
                 <button onClick={() => guard(() => onOpen(m))}
                   className="flex h-full w-full flex-col gap-5 rounded-panel border border-line bg-panel p-5 text-left transition-colors duration-100 hover:border-control">
                   <span className="flex h-20 items-end"><MapPattern map={m} /></span>
