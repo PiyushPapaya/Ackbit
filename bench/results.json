@@ -1,0 +1,452 @@
+[
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "TMP117",
+    "seconds": 72,
+    "tokens": {
+      "input": 109148,
+      "output": 3879
+    },
+    "score": {
+      "register": {
+        "right": 10,
+        "total": 10
+      },
+      "register_name": {
+        "right": 10,
+        "total": 10
+      },
+      "register_access": {
+        "right": 10,
+        "total": 10
+      },
+      "register_reset": {
+        "right": 10,
+        "total": 10
+      },
+      "field": {
+        "right": 19,
+        "total": 19
+      },
+      "field_name": {
+        "right": 19,
+        "total": 19
+      },
+      "field_access": {
+        "right": 19,
+        "total": 19
+      },
+      "field_reset": {
+        "right": 19,
+        "total": 19
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "BME280",
+    "seconds": 79,
+    "tokens": {
+      "input": 130347,
+      "output": 4581
+    },
+    "score": {
+      "register": {
+        "right": 14,
+        "total": 56
+      },
+      "register_name": {
+        "right": 14,
+        "total": 56
+      },
+      "register_access": {
+        "right": 14,
+        "total": 56
+      },
+      "register_reset": {
+        "right": 14,
+        "total": 56
+      },
+      "field": {
+        "right": 11,
+        "total": 11
+      },
+      "field_name": {
+        "right": 11,
+        "total": 11
+      },
+      "field_access": {
+        "right": 11,
+        "total": 11
+      },
+      "field_reset": {
+        "right": 11,
+        "total": 11
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "LIS3DH",
+    "seconds": 169,
+    "tokens": {
+      "input": 121208,
+      "output": 13904
+    },
+    "score": {
+      "register": {
+        "right": 42,
+        "total": 42
+      },
+      "register_name": {
+        "right": 42,
+        "total": 42
+      },
+      "register_access": {
+        "right": 39,
+        "total": 42
+      },
+      "register_reset": {
+        "right": 42,
+        "total": 42
+      },
+      "field": {
+        "right": 117,
+        "total": 117
+      },
+      "field_name": {
+        "right": 117,
+        "total": 117
+      },
+      "field_access": {
+        "right": 98,
+        "total": 117
+      },
+      "field_reset": {
+        "right": 76,
+        "total": 117
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "INA219",
+    "seconds": 84,
+    "tokens": {
+      "input": 88055,
+      "output": 5221
+    },
+    "score": {
+      "register": {
+        "right": 6,
+        "total": 6
+      },
+      "register_name": {
+        "right": 6,
+        "total": 6
+      },
+      "register_access": {
+        "right": 6,
+        "total": 6
+      },
+      "register_reset": {
+        "right": 6,
+        "total": 6
+      },
+      "field": {
+        "right": 6,
+        "total": 11
+      },
+      "field_name": {
+        "right": 6,
+        "total": 11
+      },
+      "field_access": {
+        "right": 5,
+        "total": 11
+      },
+      "field_reset": {
+        "right": 4,
+        "total": 11
+      },
+      "extra_registers": 0,
+      "extra_fields": 30
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "MCP23017",
+    "seconds": 98,
+    "tokens": {
+      "input": 90769,
+      "output": 8248
+    },
+    "score": {
+      "register": {
+        "right": 21,
+        "total": 21
+      },
+      "register_name": {
+        "right": 21,
+        "total": 21
+      },
+      "register_access": {
+        "right": 19,
+        "total": 21
+      },
+      "register_reset": {
+        "right": 21,
+        "total": 21
+      },
+      "field": {
+        "right": 27,
+        "total": 27
+      },
+      "field_name": {
+        "right": 27,
+        "total": 27
+      },
+      "field_access": {
+        "right": 25,
+        "total": 27
+      },
+      "field_reset": {
+        "right": 25,
+        "total": 27
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "ADS1115",
+    "seconds": 48,
+    "tokens": {
+      "input": 131485,
+      "output": 2687
+    },
+    "score": {
+      "register": {
+        "right": 4,
+        "total": 4
+      },
+      "register_name": {
+        "right": 4,
+        "total": 4
+      },
+      "register_access": {
+        "right": 4,
+        "total": 4
+      },
+      "register_reset": {
+        "right": 4,
+        "total": 4
+      },
+      "field": {
+        "right": 12,
+        "total": 12
+      },
+      "field_name": {
+        "right": 12,
+        "total": 12
+      },
+      "field_access": {
+        "right": 12,
+        "total": 12
+      },
+      "field_reset": {
+        "right": 12,
+        "total": 12
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "MCP9808",
+    "seconds": 67,
+    "tokens": {
+      "input": 108053,
+      "output": 4361
+    },
+    "score": {
+      "register": {
+        "right": 8,
+        "total": 8
+      },
+      "register_name": {
+        "right": 7,
+        "total": 8
+      },
+      "register_access": {
+        "right": 8,
+        "total": 8
+      },
+      "register_reset": {
+        "right": 8,
+        "total": 8
+      },
+      "field": {
+        "right": 25,
+        "total": 25
+      },
+      "field_name": {
+        "right": 20,
+        "total": 25
+      },
+      "field_access": {
+        "right": 25,
+        "total": 25
+      },
+      "field_reset": {
+        "right": 25,
+        "total": 25
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "STTS22H",
+    "seconds": 62,
+    "tokens": {
+      "input": 58952,
+      "output": 4684
+    },
+    "score": {
+      "register": {
+        "right": 7,
+        "total": 7
+      },
+      "register_name": {
+        "right": 7,
+        "total": 7
+      },
+      "register_access": {
+        "right": 6,
+        "total": 7
+      },
+      "register_reset": {
+        "right": 7,
+        "total": 7
+      },
+      "field": {
+        "right": 15,
+        "total": 15
+      },
+      "field_name": {
+        "right": 15,
+        "total": 15
+      },
+      "field_access": {
+        "right": 15,
+        "total": 15
+      },
+      "field_reset": {
+        "right": 10,
+        "total": 15
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "VEML7700",
+    "seconds": 46,
+    "tokens": {
+      "input": 33976,
+      "output": 3198
+    },
+    "score": {
+      "register": {
+        "right": 8,
+        "total": 8
+      },
+      "register_name": {
+        "right": 7,
+        "total": 8
+      },
+      "register_access": {
+        "right": 7,
+        "total": 8
+      },
+      "register_reset": {
+        "right": 7,
+        "total": 8
+      },
+      "field": {
+        "right": 11,
+        "total": 11
+      },
+      "field_name": {
+        "right": 9,
+        "total": 11
+      },
+      "field_access": {
+        "right": 9,
+        "total": 11
+      },
+      "field_reset": {
+        "right": 7,
+        "total": 11
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  },
+  {
+    "model": "claude-sonnet-4-6",
+    "chip": "PCA9685",
+    "seconds": 216,
+    "tokens": {
+      "input": 121815,
+      "output": 22977
+    },
+    "score": {
+      "register": {
+        "right": 75,
+        "total": 76
+      },
+      "register_name": {
+        "right": 75,
+        "total": 76
+      },
+      "register_access": {
+        "right": 75,
+        "total": 76
+      },
+      "register_reset": {
+        "right": 73,
+        "total": 76
+      },
+      "field": {
+        "right": 119,
+        "total": 119
+      },
+      "field_name": {
+        "right": 85,
+        "total": 119
+      },
+      "field_access": {
+        "right": 119,
+        "total": 119
+      },
+      "field_reset": {
+        "right": 119,
+        "total": 119
+      },
+      "extra_registers": 0,
+      "extra_fields": 0
+    }
+  }
+]
