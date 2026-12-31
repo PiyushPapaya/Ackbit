@@ -1,10 +1,12 @@
 import { parseBits, parseNumber } from "@/lib/generate/hex";
+import { widthOf } from "@/lib/generate/model";
 import type { RegisterMap } from "@/lib/schema/registerMap";
 
 export const SCORES = ["register", "register_name", "register_access", "register_reset", "field", "field_name", "field_access", "field_reset"] as const;
 export type Score = Record<(typeof SCORES)[number], { right: number; total: number }> & { extra_registers: number; extra_fields: number };
 
-const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+/** Datasheets write MUX[2:0] and MUX for the same field. */
+const plain = (s: string) => s.replace(/\[[\d:]+\]$/, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const position = (bits: string) => { const { hi, lo } = parseBits(bits); return `${hi}:${lo}`; };
 
 /** Scores an extraction against a map a person has checked. Registers match by address, fields by bit position. */
@@ -39,7 +41,9 @@ export function compareMaps(truth: RegisterMap, got: RegisterMap): Score {
       count("field_access", gf?.access === tf.access);
       count("field_reset", !!gf && parseNumber(gf.reset) === parseNumber(tf.reset));
     }
-    s.extra_fields += fields.length;
+    // Reserved bits and one field for a whole register are a matter of style, not invented.
+    const whole = t.fields.length === 0 ? `${widthOf(truth, t) - 1}:0` : null;
+    s.extra_fields += fields.filter((f) => !/reserved|unused|unimplemented/i.test(f.name) && position(f.bits) !== whole).length;
   }
   s.extra_registers = left.length;
   return s;
