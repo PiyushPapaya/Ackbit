@@ -6,16 +6,16 @@
 
 **See the datasheet line behind every value. Then download the C driver.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-chipr.vercel.app-3ddc91?style=flat-square)](https://chipr.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-ackbit.vercel.app-3ddc91?style=flat-square)](https://ackbit.vercel.app)
 &nbsp;
-[![CI](https://img.shields.io/github/actions/workflow/status/PiyushPapaya/Chipr/ci.yml?branch=master&style=flat-square&label=CI)](https://github.com/PiyushPapaya/Chipr/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/PiyushPapaya/Ackbit/ci.yml?branch=master&style=flat-square&label=CI)](https://github.com/PiyushPapaya/Ackbit/actions/workflows/ci.yml)
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs)
 ![React 19](https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript)
 ![Tailwind v4](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss)
 ![License](https://img.shields.io/badge/license-MIT-8b97a3?style=flat-square)
 
-[**Live demo →**](https://chipr.vercel.app)
+[**Live demo →**](https://ackbit.vercel.app)
 
 </div>
 
@@ -217,5 +217,5 @@ not been measured. Raw numbers are in [`bench/results.json`](bench/results.json)
 [MIT](LICENSE) © Piyush Nagpal
 
 <div align="center">
-<sub>Built with Next.js · <a href="https://chipr.vercel.app">chipr.vercel.app</a></sub>
+<sub>Built with Next.js · <a href="https://ackbit.vercel.app">ackbit.vercel.app</a></sub>
 </div>

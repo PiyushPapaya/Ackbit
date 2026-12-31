@@ -15,10 +15,10 @@
     "llm",
     "nextjs"
   ],
-  "homepage": "https://chipr.vercel.app",
+  "homepage": "https://ackbit.vercel.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/PiyushPapaya/Chipr.git"
+    "url": "https://github.com/PiyushPapaya/Ackbit.git"
   },
   "author": "Piyush Nagpal",
   "license": "MIT",

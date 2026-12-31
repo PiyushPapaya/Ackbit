@@ -13,7 +13,7 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://chipr.vercel.app";
+const SITE_URL = "https://ackbit.vercel.app";
 const DESCRIPTION =
   "Ackbit reads the datasheet of an I²C or SPI chip and proposes a register map with a quote behind each value. You approve it, then download the C driver.";
 

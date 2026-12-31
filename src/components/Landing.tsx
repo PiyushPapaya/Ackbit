@@ -12,7 +12,7 @@ import type { RegisterMap } from "@/lib/schema/registerMap";
 
 /** The offer is shown only when there is an address to answer it. */
 const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
-const REPO = "https://github.com/PiyushPapaya/Chipr";
+const REPO = "https://github.com/PiyushPapaya/Ackbit";
 const PROVIDERS: Record<ProviderName, string> = { gemini: "Google Gemini", anthropic: "Anthropic Claude", openai: "OpenAI" };
 
 const H2 = "text-[28px] leading-9 font-semibold tracking-tight text-balance sm:text-[32px] sm:leading-10";
