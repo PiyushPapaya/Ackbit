@@ -1,0 +1,517 @@
+{
+  "device": {
+    "name": "MCP9808",
+    "vendor": "Microchip",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x18",
+      "0x19",
+      "0x1A",
+      "0x1B",
+      "0x1C",
+      "0x1D",
+      "0x1E",
+      "0x1F"
+    ],
+    "word_size_bits": 16,
+    "byte_order": "big"
+  },
+  "registers": [
+    {
+      "name": "CONFIG",
+      "address": "0x01",
+      "access": "RW",
+      "reset_value": "0x0000",
+      "description": "Hysteresis, shutdown, locks and alert output.",
+      "source": {
+        "page": 18,
+        "section": "5.1.1",
+        "quote": "CONFIG: CONFIGURATION REGISTER"
+      },
+      "reset_source": {
+        "page": 33,
+        "quote": "0x0000"
+      },
+      "fields": [
+        {
+          "name": "THYST",
+          "bits": "10:9",
+          "access": "RW",
+          "reset": "0",
+          "description": "Hysteresis of the limits",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "0C"
+            },
+            {
+              "value": "0x1",
+              "name": "1C5"
+            },
+            {
+              "value": "0x2",
+              "name": "3C"
+            },
+            {
+              "value": "0x3",
+              "name": "6C"
+            }
+          ],
+          "source": {
+            "page": 18,
+            "quote": "THYST"
+          }
+        },
+        {
+          "name": "SHDN",
+          "bits": "8",
+          "access": "RW",
+          "reset": "0",
+          "description": "Shutdown mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "continuous"
+            },
+            {
+              "value": "0x1",
+              "name": "shutdown"
+            }
+          ],
+          "source": {
+            "page": 18,
+            "quote": "SHDN"
+          }
+        },
+        {
+          "name": "Crit. Lock",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "Locks TCRIT until reset",
+          "source": {
+            "page": 19,
+            "quote": "Crit. Lock"
+          }
+        },
+        {
+          "name": "Win. Lock",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Locks TUPPER and TLOWER until reset",
+          "source": {
+            "page": 19,
+            "quote": "Win. Lock"
+          }
+        },
+        {
+          "name": "Int. Clear",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Write 1 to clear the interrupt output. Reads as 0",
+          "source": {
+            "page": 19,
+            "quote": "Int. Clear"
+          }
+        },
+        {
+          "name": "Alert Stat.",
+          "bits": "4",
+          "access": "RO",
+          "reset": "0",
+          "description": "Alert output is asserted",
+          "source": {
+            "page": 19,
+            "quote": "Alert Stat."
+          }
+        },
+        {
+          "name": "Alert Cnt.",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Enables the alert output",
+          "source": {
+            "page": 19,
+            "quote": "Alert Cnt."
+          }
+        },
+        {
+          "name": "Alert Sel.",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Which limits drive the alert output",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "all_limits"
+            },
+            {
+              "value": "0x1",
+              "name": "critical_only"
+            }
+          ],
+          "source": {
+            "page": 19,
+            "quote": "Alert Sel."
+          }
+        },
+        {
+          "name": "Alert Pol.",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Alert output polarity",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "active_low"
+            },
+            {
+              "value": "0x1",
+              "name": "active_high"
+            }
+          ],
+          "source": {
+            "page": 19,
+            "quote": "Alert Pol."
+          }
+        },
+        {
+          "name": "Alert Mod.",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Alert output mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "comparator"
+            },
+            {
+              "value": "0x1",
+              "name": "interrupt"
+            }
+          ],
+          "source": {
+            "page": 19,
+            "quote": "Alert Mod."
+          }
+        }
+      ]
+    },
+    {
+      "name": "TUPPER",
+      "address": "0x02",
+      "access": "RW",
+      "reset_value": "0x0000",
+      "description": "Upper temperature limit.",
+      "source": {
+        "page": 33,
+        "section": "5.1.2",
+        "quote": "0x02"
+      },
+      "reset_source": {
+        "page": 33,
+        "quote": "0x0000"
+      },
+      "fields": [
+        {
+          "name": "Sign",
+          "bits": "12",
+          "access": "RW",
+          "reset": "0",
+          "description": "Sign bit",
+          "source": {
+            "page": 22,
+            "quote": "Sign: Sign bit"
+          }
+        },
+        {
+          "name": "TUPPER",
+          "bits": "11:2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Temperature limit, 0.25 °C per step",
+          "source": {
+            "page": 22,
+            "quote": "TUPPER/TLOWER/TCRIT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TLOWER",
+      "address": "0x03",
+      "access": "RW",
+      "reset_value": "0x0000",
+      "description": "Lower temperature limit.",
+      "source": {
+        "page": 33,
+        "section": "5.1.2",
+        "quote": "0x03"
+      },
+      "reset_source": {
+        "page": 33,
+        "quote": "0x0000"
+      },
+      "fields": [
+        {
+          "name": "Sign",
+          "bits": "12",
+          "access": "RW",
+          "reset": "0",
+          "description": "Sign bit",
+          "source": {
+            "page": 22,
+            "quote": "Sign: Sign bit"
+          }
+        },
+        {
+          "name": "TLOWER",
+          "bits": "11:2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Temperature limit, 0.25 °C per step",
+          "source": {
+            "page": 22,
+            "quote": "TUPPER/TLOWER/TCRIT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TCRIT",
+      "address": "0x04",
+      "access": "RW",
+      "reset_value": "0x0000",
+      "description": "Critical temperature limit.",
+      "source": {
+        "page": 33,
+        "section": "5.1.2",
+        "quote": "0x04"
+      },
+      "reset_source": {
+        "page": 33,
+        "quote": "0x0000"
+      },
+      "fields": [
+        {
+          "name": "Sign",
+          "bits": "12",
+          "access": "RW",
+          "reset": "0",
+          "description": "Sign bit",
+          "source": {
+            "page": 22,
+            "quote": "Sign: Sign bit"
+          }
+        },
+        {
+          "name": "TCRIT",
+          "bits": "11:2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Temperature limit, 0.25 °C per step",
+          "source": {
+            "page": 22,
+            "quote": "TUPPER/TLOWER/TCRIT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TA",
+      "address": "0x05",
+      "access": "RO",
+      "reset_value": "0x0000",
+      "description": "Ambient temperature and comparison with the limits.",
+      "source": {
+        "page": 33,
+        "section": "5.1.3",
+        "quote": "0x05"
+      },
+      "reset_source": {
+        "page": 33,
+        "quote": "0x0000"
+      },
+      "fields": [
+        {
+          "name": "TA vs. TCRIT",
+          "bits": "15",
+          "access": "RO",
+          "reset": "0",
+          "description": "1 = TA is at or above TCRIT",
+          "source": {
+            "page": 24,
+            "quote": "TA vs. TCRIT"
+          }
+        },
+        {
+          "name": "TA vs. TUPPER",
+          "bits": "14",
+          "access": "RO",
+          "reset": "0",
+          "description": "1 = TA is above TUPPER",
+          "source": {
+            "page": 24,
+            "quote": "TA vs. TUPPER"
+          }
+        },
+        {
+          "name": "TA vs. TLOWER",
+          "bits": "13",
+          "access": "RO",
+          "reset": "0",
+          "description": "1 = TA is below TLOWER",
+          "source": {
+            "page": 24,
+            "quote": "TA vs. TLOWER"
+          }
+        },
+        {
+          "name": "SIGN",
+          "bits": "12",
+          "access": "RO",
+          "reset": "0",
+          "description": "1 = below 0 °C",
+          "source": {
+            "page": 24,
+            "quote": "SIGN"
+          }
+        },
+        {
+          "name": "TA",
+          "bits": "11:0",
+          "access": "RO",
+          "reset": "0",
+          "description": "Temperature, 0.0625 °C per step",
+          "source": {
+            "page": 24,
+            "quote": "TA: Ambient Temperature bits"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manufacturer ID",
+      "address": "0x06",
+      "access": "RO",
+      "reset_value": "0x0054",
+      "description": "Always 0x0054.",
+      "source": {
+        "page": 33,
+        "section": "5.1.4",
+        "quote": "0x06"
+      },
+      "reset_source": {
+        "page": 33,
+        "quote": "0x0054"
+      },
+      "fields": [
+        {
+          "name": "Manufacturer ID",
+          "bits": "15:0",
+          "access": "RO",
+          "reset": "0x0054",
+          "description": "Manufacturer identification",
+          "source": {
+            "page": 27,
+            "quote": "Manufacturer ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Device ID/Device Revision",
+      "address": "0x07",
+      "access": "RO",
+      "reset_value": "0x0400",
+      "description": "Device ID and revision.",
+      "source": {
+        "page": 33,
+        "section": "5.1.5",
+        "quote": "0x07"
+      },
+      "reset_source": {
+        "page": 33,
+        "quote": "0x0400"
+      },
+      "fields": [
+        {
+          "name": "Device ID",
+          "bits": "15:8",
+          "access": "RO",
+          "reset": "0x04",
+          "description": "Device ID",
+          "source": {
+            "page": 28,
+            "quote": "Device ID"
+          }
+        },
+        {
+          "name": "Device Revision",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "0x00",
+          "description": "Revision",
+          "source": {
+            "page": 28,
+            "quote": "Device Revision"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resolution",
+      "address": "0x08",
+      "access": "RW",
+      "reset_value": "0x03",
+      "width_bits": 8,
+      "description": "Sensor resolution.",
+      "source": {
+        "page": 33,
+        "section": "5.1.6",
+        "quote": "0x08"
+      },
+      "reset_source": {
+        "page": 33,
+        "quote": "0x03"
+      },
+      "fields": [
+        {
+          "name": "Resolution",
+          "bits": "1:0",
+          "access": "RW",
+          "reset": "0b11",
+          "description": "Resolution and conversion time",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "0C5"
+            },
+            {
+              "value": "0x1",
+              "name": "0C25"
+            },
+            {
+              "value": "0x2",
+              "name": "0C125"
+            },
+            {
+              "value": "0x3",
+              "name": "0C0625"
+            }
+          ],
+          "source": {
+            "page": 29,
+            "quote": "Resolution"
+          }
+        }
+      ]
+    }
+  ]
+}

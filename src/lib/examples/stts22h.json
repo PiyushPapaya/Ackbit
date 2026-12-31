@@ -1,0 +1,317 @@
+{
+  "device": {
+    "name": "STTS22H",
+    "vendor": "STMicroelectronics",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x38",
+      "0x3C",
+      "0x3E",
+      "0x3F"
+    ],
+    "word_size_bits": 8,
+    "byte_order": null
+  },
+  "registers": [
+    {
+      "name": "WHOAMI",
+      "address": "0x01",
+      "access": "RO",
+      "reset_value": "0xA0",
+      "description": "Device identification.",
+      "source": {
+        "page": 14,
+        "section": "7.1",
+        "quote": "WHOAMI (01h) - RO"
+      },
+      "reset_source": {
+        "page": 14,
+        "quote": "A0h"
+      },
+      "fields": [
+        {
+          "name": "whoami",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "0xA0",
+          "description": "Always 0xA0",
+          "source": {
+            "page": 14,
+            "quote": "whoami7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TEMP_H_LIMIT",
+      "address": "0x02",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "High limit. Threshold = (value - 63) * 0.64 °C, 0 disables it.",
+      "source": {
+        "page": 14,
+        "section": "7.2",
+        "quote": "TEMP_H_LIMIT (02h) - RW"
+      },
+      "reset_source": {
+        "page": 14,
+        "quote": "00h"
+      },
+      "fields": [
+        {
+          "name": "THL",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "High threshold",
+          "source": {
+            "page": 14,
+            "quote": "THL7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TEMP_L_LIMIT",
+      "address": "0x03",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Low limit. Threshold = (value - 63) * 0.64 °C, 0 disables it.",
+      "source": {
+        "page": 14,
+        "section": "7.3",
+        "quote": "TEMP_L_LIMIT (03h) - RW"
+      },
+      "reset_source": {
+        "page": 14,
+        "quote": "00h"
+      },
+      "fields": [
+        {
+          "name": "TLL",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Low threshold",
+          "source": {
+            "page": 14,
+            "quote": "TLL7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CTRL",
+      "address": "0x04",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "Operating mode, averaging and bus options.",
+      "source": {
+        "page": 15,
+        "section": "7.4",
+        "quote": "CTRL (04h) - RW"
+      },
+      "reset_source": {
+        "page": 14,
+        "quote": "00h"
+      },
+      "fields": [
+        {
+          "name": "LOW_ODR_START",
+          "bits": "7",
+          "access": "RW",
+          "reset": "0",
+          "description": "Enables 1 Hz mode",
+          "source": {
+            "page": 15,
+            "quote": "LOW_ODR_START"
+          }
+        },
+        {
+          "name": "BDU",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Block data update. Read TEMP_L_OUT first",
+          "source": {
+            "page": 15,
+            "quote": "BDU"
+          }
+        },
+        {
+          "name": "AVG",
+          "bits": "5:4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Averages, and the data rate in freerun mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "8_means"
+            },
+            {
+              "value": "0x1",
+              "name": "4_means"
+            },
+            {
+              "value": "0x2",
+              "name": "2_means"
+            },
+            {
+              "value": "0x3",
+              "name": "1_mean"
+            }
+          ],
+          "source": {
+            "page": 15,
+            "quote": "AVG[1:0]"
+          }
+        },
+        {
+          "name": "IF_ADD_INC",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Automatic address increment",
+          "source": {
+            "page": 15,
+            "quote": "IF_ADD_INC"
+          }
+        },
+        {
+          "name": "FREERUN",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Enables freerun mode",
+          "source": {
+            "page": 15,
+            "quote": "FREERUN"
+          }
+        },
+        {
+          "name": "TIME_OUT_DIS",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Disables the SMBus timeout",
+          "source": {
+            "page": 15,
+            "quote": "TIME_OUT_DIS"
+          }
+        },
+        {
+          "name": "ONE_SHOT",
+          "bits": "0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Starts a one-shot measurement",
+          "source": {
+            "page": 15,
+            "quote": "ONE_SHOT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "STATUS",
+      "address": "0x05",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Limit flags and busy flag.",
+      "source": {
+        "page": 15,
+        "section": "7.5",
+        "quote": "STATUS (05h) - RO"
+      },
+      "fields": [
+        {
+          "name": "UNDER_THL",
+          "bits": "2",
+          "access": "RC",
+          "reset": "",
+          "description": "Low limit exceeded. Cleared by reading",
+          "source": {
+            "page": 15,
+            "quote": "UNDER_THL"
+          }
+        },
+        {
+          "name": "OVER_THH",
+          "bits": "1",
+          "access": "RC",
+          "reset": "",
+          "description": "High limit exceeded. Cleared by reading",
+          "source": {
+            "page": 15,
+            "quote": "OVER_THH"
+          }
+        },
+        {
+          "name": "BUSY",
+          "bits": "0",
+          "access": "RO",
+          "reset": "",
+          "description": "One-shot conversion in progress",
+          "source": {
+            "page": 15,
+            "quote": "BUSY"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TEMP_L_OUT",
+      "address": "0x06",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Temperature, low byte.",
+      "source": {
+        "page": 16,
+        "section": "7.6",
+        "quote": "TEMP_L_OUT (06h) - RO"
+      },
+      "fields": [
+        {
+          "name": "T",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "",
+          "description": "Temperature bits 7 to 0",
+          "source": {
+            "page": 16,
+            "quote": "T[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TEMP_H_OUT",
+      "address": "0x07",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Temperature, high byte. 100 steps per °C.",
+      "source": {
+        "page": 16,
+        "section": "7.7",
+        "quote": "TEMP_H_OUT (07h) - RO"
+      },
+      "fields": [
+        {
+          "name": "T",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "",
+          "description": "Temperature bits 15 to 8",
+          "source": {
+            "page": 16,
+            "quote": "T[15:8]"
+          }
+        }
+      ]
+    }
+  ],
+  "init_hints": [
+    "The register table gives CTRL = 00h after reset, but section 6 says IF_ADD_INC is 1 by default. Read CTRL on the chip, or set IF_ADD_INC yourself."
+  ]
+}

@@ -11,6 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # "test" compiles the generated C with the runner's gcc and runs it on a mock bus.
         task: [lint, typecheck, test, build]
     steps:
       - uses: actions/checkout@v4

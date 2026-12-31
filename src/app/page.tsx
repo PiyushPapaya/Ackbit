@@ -1,101 +1,128 @@
-// src/app/page.tsx
 "use client";
-import { useState } from "react";
-import { AppShell } from "@/components/AppShell";
-import type { RegisterMap } from "@/lib/schema/registerMap";
-import type { InitResult } from "@/lib/generate/initSequence";
-import type { Stage } from "@/lib/stages";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { Extraction, type Progress } from "@/components/Extraction";
+import { Landing } from "@/components/Landing";
+import { count } from "@/lib/count";
+import { openPdf, type LoadedPdf } from "@/lib/evidence/pdf";
+import { startHistory, type History } from "@/lib/review/history";
+import { parseExport, parseReview, saveReview, useSavedReview } from "@/lib/review/storage";
 import type { ProviderName } from "@/lib/llm/types";
+import type { RegisterMap } from "@/lib/schema/registerMap";
 
-type GenFile = { name: string; content: string };
-export type ExtractPhase = "reading" | "extracting" | "validating" | null;
+// The start page is shown first and fetches the review screen afterwards.
+const loadReview = () => import("@/components/Review").then((m) => m.Review);
+const Review = dynamic(loadReview);
 
 export default function Home() {
-  const [stage, setStage] = useState<Stage>("upload");
-  const [map, setMap] = useState<RegisterMap | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState("");
+  const [history, setHistory] = useState<History | null>(null);
+  const [pdf, setPdf] = useState<LoadedPdf | null>(null);
+  const [pdfError, setPdfError] = useState("");
+  const [progress, setProgress] = useState<Progress | null>(null);
   const [error, setError] = useState("");
-  const [extractPhase, setExtractPhase] = useState<ExtractPhase>(null);
-  const [registersFound, setRegistersFound] = useState(0);
-  const [lastFile, setLastFile] = useState<File | null>(null);
-  const [files, setFiles] = useState<GenFile[]>([]);
-  const [init, setInit] = useState<InitResult | null>(null);
-  const [citePage, setCitePage] = useState<number | null>(null);
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const [fileName, setFileName] = useState<string | undefined>(undefined);
+  /** The datasheet that is being extracted, or whose extraction failed. */
+  const [file, setFile] = useState<File | null>(null);
+  const [unsaved, setUnsaved] = useState(false);
   const [provider, setProvider] = useState<ProviderName>("gemini");
   const [apiKey, setApiKey] = useState("");
+  const saved = useSavedReview();
+  const running = useRef<AbortController | null>(null);
 
-  async function handleFile(f: File) {
-    setBusy(true); setError(""); setStage("extract"); setStatus(`Reading ${f.name}…`);
-    setExtractPhase("reading"); setRegistersFound(0); setLastFile(f);
-    setPdfUrl(URL.createObjectURL(f)); setFileName(f.name);
-    const fd = new FormData();
-    fd.append("pdf", f); fd.append("provider", provider); if (apiKey) fd.append("apiKey", apiKey);
+  function open(map: RegisterMap, withPdf: LoadedPdf | null = null) {
+    setHistory(startHistory(map)); setPdf(withPdf); setPdfError(""); setError("");
+  }
+
+  function update(make: (h: History) => History) {
+    if (!history) return;
+    const next = make(history);
+    setHistory(next);
+    setUnsaved(!saveReview(next.map));
+  }
+
+  useEffect(() => { void loadReview(); }, []);
+
+  // Edits are saved as they happen. Warn only when the browser refused to store them.
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
+
+  async function loadPdf(file: File) {
+    setPdfError("");
+    try { setPdf(await openPdf(file)); } catch { setPdfError("This PDF could not be opened."); }
+  }
+
+  async function handleFile(file: File) {
+    setError("");
+    if (file.name.endsWith(".json")) {
+      const map = parseExport(await file.text());
+      if (map) open(map); else setError("This is not a file saved by Ackbit.");
+      return;
+    }
+    if (file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) {
+      setError("This is not a PDF.");
+      return;
+    }
+    const { signal } = (running.current = new AbortController());
+    setFile(file);
+    setProgress({ phase: "reading", found: 0, name: file.name });
     try {
-      const res = await fetch("/api/extract", { method: "POST", body: fd });
-      const ctype = res.headers.get("content-type") ?? "";
-      // Early guardrail errors (bad file, key) come back as plain JSON, not a stream.
-      if (!ctype.includes("text/event-stream")) {
-        const data = await res.json().catch(() => ({ error: "Extraction failed." }));
-        setError(data.error ?? "Extraction failed."); setStage("upload"); return;
-      }
-      const reader = res.body!.getReader();
-      const dec = new TextDecoder();
-      let buf = "";
-      let finished = false;
-      while (!finished) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        let sep: number;
-        while ((sep = buf.indexOf("\n\n")) >= 0) {
-          const frame = buf.slice(0, sep); buf = buf.slice(sep + 2);
-          const line = frame.split("\n").find((l) => l.startsWith("data:"));
-          if (!line) continue;
-          const evt = JSON.parse(line.slice(5).trim());
-          if (evt.phase === "reading") setExtractPhase("reading");
-          else if (evt.phase === "extracting") { setExtractPhase("extracting"); setRegistersFound(evt.registersFound ?? 0); }
-          else if (evt.phase === "validating") setExtractPhase("validating");
-          else if (evt.phase === "error") { setError(evt.error ?? "Extraction failed."); setStage("upload"); finished = true; }
-          else if (evt.phase === "done") { setMap(evt.map); setStage("verify"); finished = true; }
-        }
-      }
-    } catch { setError("Network error during extraction."); setStage("upload"); }
-    finally { setBusy(false); setExtractPhase(null); }
+      const loading = openPdf(file).catch(() => null);
+      const map = await extract(file, provider, apiKey, signal, (p) => setProgress((old) => ({ ...p, found: p.found || (old?.found ?? 0), name: file.name })));
+      const opened = await loading;
+      if (signal.aborted) return;
+      count("datasheet_extracted", map);
+      // Known only from the review this browser still holds.
+      const previous = parseReview(saved);
+      if (previous && previous.device.name !== map.device.name) count("second_chip", map);
+      saveReview(map);
+      open(map, opened);
+      setProgress(null);
+    } catch (e) {
+      if (!signal.aborted) setError((e as Error).message);
+    }
   }
 
-  function retryExtract() { if (lastFile) handleFile(lastFile); }
-
-  function loadExample(m: RegisterMap) {
-    setMap(m); setStage("verify"); setPdfUrl(null); setFileName(undefined);
-    setFiles([]); setInit(null);
+  if (history) {
+    return <Review history={history} onHistory={update} pdf={pdf} onOpenPdf={loadPdf} pdfError={pdfError} onClose={() => setHistory(null)} />;
   }
-
-  async function generate() {
-    if (!map) return;
-    setBusy(true); setError("");
-    try {
-      const res = await fetch("/api/generate", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ map, provider, apiKey: apiKey || undefined }),
-      });
-      const data = await res.json();
-      if (!res.ok) { setError(data.error ?? "Generation failed."); return; }
-      setFiles(data.files); setInit(data.init); setStage("generate");
-    } catch { setError("Network error during generation."); }
-    finally { setBusy(false); }
+  if (progress && file) {
+    return <Extraction progress={progress} error={error} onRetry={() => handleFile(file)} onBack={() => { running.current?.abort(); setProgress(null); setError(""); }} />;
   }
-
   return (
-    <AppShell
-      stage={stage} map={map} busy={busy} status={status} error={error}
-      extractPhase={extractPhase} registersFound={registersFound}
-      files={files} init={init} citePage={citePage} pdfUrl={pdfUrl} fileName={fileName}
-      provider={provider} apiKey={apiKey} onProvider={setProvider} onKey={setApiKey}
-      onFile={handleFile} onLoadExample={loadExample} onRetry={retryExtract}
-      onChange={setMap} onCite={setCitePage} onGenerate={generate}
-    />
+    <Landing error={error} saved={parseReview(saved)} provider={provider} apiKey={apiKey}
+      onProvider={setProvider} onKey={setApiKey} onFile={handleFile} onOpen={open} />
   );
+}
+
+/** Uploads the PDF and reads the server's event stream until the map arrives. */
+async function extract(file: File, provider: string, apiKey: string, signal: AbortSignal, onProgress: (p: Omit<Progress, "name">) => void): Promise<RegisterMap> {
+  const body = new FormData();
+  body.append("pdf", file);
+  body.append("provider", provider);
+  if (apiKey) body.append("apiKey", apiKey);
+  const res = await fetch("/api/extract", { method: "POST", body, signal }).catch(() => { throw new Error("The server could not be reached."); });
+  // Vercel rejects request bodies above 4.5 MB before our route runs.
+  if (res.status === 413) throw new Error("This PDF is too large for the server. The limit is about 4 MB.");
+  // Problems found before the extraction starts come back as plain JSON.
+  if (!res.headers.get("content-type")?.includes("text/event-stream")) {
+    const data = await res.json().catch(() => null);
+    throw new Error(data?.error ?? "The extraction failed.");
+  }
+  const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) throw new Error("The connection ended before the extraction was finished.");
+    const frames = (buffer + value).split("\n\n");
+    buffer = frames.pop()!;
+    for (const frame of frames) {
+      const event = JSON.parse(frame.replace(/^data: /, ""));
+      if (event.phase === "done") return event.map;
+      if (event.phase === "error") throw new Error(event.error);
+      onProgress({ phase: event.phase, found: event.registersFound ?? 0 });
+    }
+  }
 }

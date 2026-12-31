@@ -1,0 +1,488 @@
+{
+  "device": {
+    "name": "TMP117",
+    "vendor": "Texas Instruments",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "word_size_bits": 16,
+    "byte_order": "big"
+  },
+  "registers": [
+    {
+      "name": "Temp_Result",
+      "address": "0x00",
+      "access": "RO",
+      "reset_value": "0x8000",
+      "description": "Most recent conversion. Two's complement, 7.8125 m°C per LSB.",
+      "source": {
+        "page": 26,
+        "section": "7.6.2",
+        "quote": "Temperature Register (address = 00h)"
+      },
+      "fields": [
+        {
+          "name": "T",
+          "bits": "15:0",
+          "access": "RO",
+          "reset": "0x8000",
+          "description": "Temperature result",
+          "source": {
+            "page": 26,
+            "quote": "15:0 T[15:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 26,
+        "quote": "[default reset = 8000h]"
+      }
+    },
+    {
+      "name": "Configuration",
+      "address": "0x01",
+      "access": "RW",
+      "reset_value": "0x0220",
+      "description": "Conversion mode, averaging and alert settings.",
+      "source": {
+        "page": 27,
+        "section": "7.6.3",
+        "quote": "Configuration Register (address = 01h)"
+      },
+      "fields": [
+        {
+          "name": "HIGH_Alert",
+          "bits": "15",
+          "access": "RC",
+          "reset": "0",
+          "description": "Result above the high limit. Cleared by reading in alert mode",
+          "source": {
+            "page": 27,
+            "quote": "HIGH_Alert R 0"
+          }
+        },
+        {
+          "name": "LOW_Alert",
+          "bits": "14",
+          "access": "RC",
+          "reset": "0",
+          "description": "Result below the low limit. Cleared by reading in alert mode",
+          "source": {
+            "page": 27,
+            "quote": "LOW_Alert R 0"
+          }
+        },
+        {
+          "name": "Data_Ready",
+          "bits": "13",
+          "access": "RC",
+          "reset": "0",
+          "description": "Conversion complete. Cleared by reading this register or the temperature",
+          "source": {
+            "page": 27,
+            "quote": "Data_Ready R 0"
+          }
+        },
+        {
+          "name": "EEPROM_Busy",
+          "bits": "12",
+          "access": "RO",
+          "reset": "0",
+          "description": "EEPROM is being programmed or loaded",
+          "source": {
+            "page": 27,
+            "quote": "EEPROM_Busy R 0"
+          }
+        },
+        {
+          "name": "MOD",
+          "bits": "11:10",
+          "access": "RW",
+          "reset": "0",
+          "description": "Conversion mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "continuous"
+            },
+            {
+              "value": "0x1",
+              "name": "shutdown"
+            },
+            {
+              "value": "0x3",
+              "name": "one_shot"
+            }
+          ],
+          "source": {
+            "page": 27,
+            "quote": "11:10 MOD[1:0]"
+          }
+        },
+        {
+          "name": "CONV",
+          "bits": "9:7",
+          "access": "RW",
+          "reset": "0b100",
+          "description": "Conversion cycle, see table 7-7",
+          "source": {
+            "page": 27,
+            "quote": "9:7 CONV[2:0]"
+          }
+        },
+        {
+          "name": "AVG",
+          "bits": "6:5",
+          "access": "RW",
+          "reset": "0b01",
+          "description": "Number of averaged conversions",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "none"
+            },
+            {
+              "value": "0x1",
+              "name": "8"
+            },
+            {
+              "value": "0x2",
+              "name": "32"
+            },
+            {
+              "value": "0x3",
+              "name": "64"
+            }
+          ],
+          "source": {
+            "page": 27,
+            "quote": "6:5 AVG[1:0]"
+          }
+        },
+        {
+          "name": "T_nA",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Therm or alert mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "alert"
+            },
+            {
+              "value": "0x1",
+              "name": "therm"
+            }
+          ],
+          "source": {
+            "page": 27,
+            "quote": "T/nA R/W 0"
+          }
+        },
+        {
+          "name": "POL",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "ALERT pin polarity",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "active_low"
+            },
+            {
+              "value": "0x1",
+              "name": "active_high"
+            }
+          ],
+          "source": {
+            "page": 27,
+            "quote": "POL R/W 0"
+          }
+        },
+        {
+          "name": "DR_Alert",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "What the ALERT pin reflects",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "alert_flags"
+            },
+            {
+              "value": "0x1",
+              "name": "data_ready"
+            }
+          ],
+          "source": {
+            "page": 27,
+            "quote": "DR/Alert R/W 0"
+          }
+        },
+        {
+          "name": "Soft_Reset",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Write 1 to reset. Takes 2 ms and always reads 0",
+          "source": {
+            "page": 28,
+            "quote": "Soft_Reset R/W 0"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 27,
+        "quote": "[factory default reset = 0220h]"
+      }
+    },
+    {
+      "name": "THigh_Limit",
+      "address": "0x02",
+      "access": "RW",
+      "reset_value": "0x6000",
+      "description": "High limit, same format as the temperature.",
+      "source": {
+        "page": 29,
+        "section": "7.6.4",
+        "quote": "High Limit Register (address = 02h)"
+      },
+      "fields": [
+        {
+          "name": "H",
+          "bits": "15:0",
+          "access": "RW",
+          "reset": "0x6000",
+          "description": "High limit",
+          "source": {
+            "page": 29,
+            "quote": "15:0 H[15:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 29,
+        "quote": "[Factory default reset = 6000h]"
+      }
+    },
+    {
+      "name": "TLow_Limit",
+      "address": "0x03",
+      "access": "RW",
+      "reset_value": "0x8000",
+      "description": "Low limit, same format as the temperature.",
+      "source": {
+        "page": 29,
+        "section": "7.6.5",
+        "quote": "Low Limit Register (address = 03h)"
+      },
+      "fields": [
+        {
+          "name": "L",
+          "bits": "15:0",
+          "access": "RW",
+          "reset": "0x8000",
+          "description": "Low limit",
+          "source": {
+            "page": 29,
+            "quote": "15:0 L[15:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 29,
+        "quote": "[Factory default reset = 8000h]"
+      }
+    },
+    {
+      "name": "EEPROM_UL",
+      "address": "0x04",
+      "access": "RW",
+      "reset_value": "0x0000",
+      "description": "EEPROM unlock.",
+      "source": {
+        "page": 30,
+        "section": "7.6.6",
+        "quote": "EEPROM Unlock Register (address = 04h)"
+      },
+      "fields": [
+        {
+          "name": "EUN",
+          "bits": "15",
+          "access": "RW",
+          "reset": "0",
+          "description": "Unlock the EEPROM for programming",
+          "source": {
+            "page": 30,
+            "quote": "EUN R/W 0"
+          }
+        },
+        {
+          "name": "EEPROM_Busy",
+          "bits": "14",
+          "access": "RO",
+          "reset": "0",
+          "description": "Mirror of the busy flag in the configuration register",
+          "source": {
+            "page": 30,
+            "quote": "EEPROM_Busy R 0"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 30,
+        "quote": "[reset = 0000h]"
+      }
+    },
+    {
+      "name": "EEPROM1",
+      "address": "0x05",
+      "access": "RW",
+      "reset_value": null,
+      "description": "Scratch pad. Holds part of the unique ID, do not overwrite if you need NIST traceability.",
+      "source": {
+        "page": 30,
+        "section": "7.6.7",
+        "quote": "EEPROM1 Register (address = 05h)"
+      },
+      "fields": []
+    },
+    {
+      "name": "EEPROM2",
+      "address": "0x06",
+      "access": "RW",
+      "reset_value": null,
+      "description": "Scratch pad.",
+      "source": {
+        "page": 31,
+        "section": "7.6.8",
+        "quote": "EEPROM2 Register (address = 06h)"
+      },
+      "fields": []
+    },
+    {
+      "name": "Temp_Offset",
+      "address": "0x07",
+      "access": "RW",
+      "reset_value": "0x0000",
+      "description": "Offset added to the result, same format as the temperature.",
+      "source": {
+        "page": 31,
+        "section": "7.6.9",
+        "quote": "Temperature Offset Register (address = 07h)"
+      },
+      "fields": [
+        {
+          "name": "D",
+          "bits": "15:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Temperature offset",
+          "source": {
+            "page": 31,
+            "quote": "15:0 D[15:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 31,
+        "quote": "[reset = 0000h]"
+      }
+    },
+    {
+      "name": "EEPROM3",
+      "address": "0x08",
+      "access": "RW",
+      "reset_value": null,
+      "description": "Scratch pad. Holds part of the unique ID, do not overwrite if you need NIST traceability.",
+      "source": {
+        "page": 32,
+        "section": "7.6.10",
+        "quote": "EEPROM3 Register (address = 08h)"
+      },
+      "fields": []
+    },
+    {
+      "name": "Device_ID",
+      "address": "0x0F",
+      "access": "RO",
+      "reset_value": "0x0117",
+      "description": "Device ID and revision.",
+      "source": {
+        "page": 32,
+        "section": "7.6.11",
+        "quote": "Device ID Register (address = 0Fh)"
+      },
+      "fields": [
+        {
+          "name": "Rev",
+          "bits": "15:12",
+          "access": "RO",
+          "reset": "0",
+          "description": "Revision number",
+          "source": {
+            "page": 32,
+            "quote": "15:12 Rev[3:0]"
+          }
+        },
+        {
+          "name": "DID",
+          "bits": "11:0",
+          "access": "RO",
+          "reset": "0x117",
+          "description": "Device ID",
+          "source": {
+            "page": 32,
+            "quote": "11:0 DID[11:0]"
+          }
+        }
+      ],
+      "reset_source": {
+        "page": 32,
+        "quote": "[reset = 0117h]"
+      }
+    }
+  ],
+  "init_hints": [
+    "Writes to the limit and configuration registers are ignored for about 1.5 ms after power-up (p18)."
+  ],
+  "init_steps": [
+    {
+      "op": "poll",
+      "register": "EEPROM_UL",
+      "field": "EEPROM_Busy",
+      "value": "0x0",
+      "timeout_ms": 10,
+      "note": "power-up load takes about 1.5 ms, writes are ignored until then",
+      "source": {
+        "page": 18
+      }
+    },
+    {
+      "op": "update",
+      "register": "Configuration",
+      "field": "Soft_Reset",
+      "value": "0x1",
+      "note": "load the defaults from EEPROM",
+      "source": {
+        "page": 28
+      }
+    },
+    {
+      "op": "delay",
+      "ms": 2,
+      "note": "software reset duration",
+      "source": {
+        "page": 28
+      }
+    }
+  ],
+  "device_detected": true
+}

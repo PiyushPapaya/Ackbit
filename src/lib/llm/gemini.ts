@@ -3,15 +3,15 @@ import { PROVIDER_MODELS } from "@/lib/llm/types";
 import { mapProviderError } from "@/lib/llm/errors";
 
 type FetchFn = typeof fetch;
-const MODEL = PROVIDER_MODELS.gemini;
 const BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export class GeminiProvider implements LLMProvider {
   name = "gemini" as const;
-  constructor(private key: string, private fetchFn: FetchFn = fetch) {}
+  usage = { input: 0, output: 0 };
+  constructor(private key: string, private fetchFn: FetchFn = fetch, private model: string = PROVIDER_MODELS.gemini) {}
 
   private async call(parts: unknown[]): Promise<string> {
-    const url = `${BASE}/${MODEL}:generateContent`;
+    const url = `${BASE}/${this.model}:generateContent`;
     const res = await this.fetchFn(url, {
       method: "POST",
       // Key goes in a header, never the URL — keeps it out of proxy/server logs.
@@ -20,6 +20,10 @@ export class GeminiProvider implements LLMProvider {
     });
     if (!res.ok) throw mapProviderError("gemini", res.status, await res.text());
     const data = await res.json();
+    const used = data?.usageMetadata;
+    this.usage.input += used?.promptTokenCount ?? 0;
+    // Gemini bills thinking as output but counts it separately.
+    this.usage.output += (used?.candidatesTokenCount ?? 0) + (used?.thoughtsTokenCount ?? 0);
     const out = data?.candidates?.[0]?.content?.parts
       ?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
     return out;
@@ -33,7 +37,7 @@ export class GeminiProvider implements LLMProvider {
   }
 
   async *extractFromPdfStream(pdf: Buffer, prompt: string): AsyncIterable<string> {
-    const url = `${BASE}/${MODEL}:streamGenerateContent?alt=sse`;
+    const url = `${BASE}/${this.model}:streamGenerateContent?alt=sse`;
     const res = await this.fetchFn(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": this.key },
@@ -68,9 +72,5 @@ export class GeminiProvider implements LLMProvider {
         } catch { /* partial/non-JSON keepalive line — skip */ }
       }
     }
-  }
-
-  reasonText(prompt: string): Promise<string> {
-    return this.call([{ text: prompt }]);
   }
 }

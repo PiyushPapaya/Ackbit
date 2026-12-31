@@ -16,6 +16,8 @@ export const PROVIDER_ENV: Record<ProviderName, string> = {
 
 export interface LLMProvider {
   name: ProviderName;
+  /** Tokens used so far by this instance. Read by the benchmark. */
+  usage?: { input: number; output: number };
   /** Send a PDF + prompt, return raw model text. */
   extractFromPdf(pdf: Buffer, prompt: string): Promise<string>;
   /**
@@ -23,6 +25,4 @@ export interface LLMProvider {
    * so the route can report live progress. Falls back to extractFromPdf when absent.
    */
   extractFromPdfStream?(pdf: Buffer, prompt: string): AsyncIterable<string>;
-  /** Text-only reasoning, return raw model text. */
-  reasonText(prompt: string): Promise<string>;
 }

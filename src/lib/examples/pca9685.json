@@ -1,0 +1,2634 @@
+{
+  "device": {
+    "name": "PCA9685",
+    "vendor": "NXP",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x40",
+      "0x41",
+      "0x42",
+      "0x43",
+      "0x44",
+      "0x45",
+      "0x46",
+      "0x47",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x4F",
+      "0x50",
+      "0x51",
+      "0x52",
+      "0x53",
+      "0x54",
+      "0x55",
+      "0x56",
+      "0x57",
+      "0x58",
+      "0x59",
+      "0x5A",
+      "0x5B",
+      "0x5C",
+      "0x5D",
+      "0x5E",
+      "0x5F",
+      "0x60",
+      "0x61",
+      "0x62",
+      "0x63",
+      "0x64",
+      "0x65",
+      "0x66",
+      "0x67",
+      "0x68",
+      "0x69",
+      "0x6A",
+      "0x6B",
+      "0x6C",
+      "0x6D",
+      "0x6E",
+      "0x6F",
+      "0x71",
+      "0x72",
+      "0x73",
+      "0x74",
+      "0x75",
+      "0x76",
+      "0x77",
+      "0x78",
+      "0x79",
+      "0x7A",
+      "0x7B",
+      "0x7C",
+      "0x7D",
+      "0x7E",
+      "0x7F"
+    ],
+    "word_size_bits": 8,
+    "byte_order": null
+  },
+  "registers": [
+    {
+      "name": "MODE1",
+      "address": "0x00",
+      "access": "RW",
+      "reset_value": "0x11",
+      "description": "Restart, clock, sleep and bus addresses.",
+      "source": {
+        "page": 14,
+        "section": "7.3.1",
+        "quote": "Mode register 1 (address 00h)"
+      },
+      "fields": [
+        {
+          "name": "RESTART",
+          "bits": "7",
+          "access": "W1C",
+          "reset": "0",
+          "description": "Write 1 to restart the PWM channels",
+          "source": {
+            "page": 14,
+            "quote": "RESTART"
+          }
+        },
+        {
+          "name": "EXTCLK",
+          "bits": "6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Uses the EXTCLK pin. Cleared only by a power cycle or software reset",
+          "source": {
+            "page": 14,
+            "quote": "EXTCLK"
+          }
+        },
+        {
+          "name": "AI",
+          "bits": "5",
+          "access": "RW",
+          "reset": "0",
+          "description": "Register auto-increment",
+          "source": {
+            "page": 14,
+            "quote": "AI"
+          }
+        },
+        {
+          "name": "SLEEP",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "Low power mode, oscillator off",
+          "source": {
+            "page": 14,
+            "quote": "SLEEP"
+          }
+        },
+        {
+          "name": "SUB1",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Responds to subaddress 1",
+          "source": {
+            "page": 14,
+            "quote": "SUB1"
+          }
+        },
+        {
+          "name": "SUB2",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Responds to subaddress 2",
+          "source": {
+            "page": 14,
+            "quote": "SUB2"
+          }
+        },
+        {
+          "name": "SUB3",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Responds to subaddress 3",
+          "source": {
+            "page": 14,
+            "quote": "SUB3"
+          }
+        },
+        {
+          "name": "ALLCALL",
+          "bits": "0",
+          "access": "RW",
+          "reset": "1",
+          "description": "Responds to the LED All Call address",
+          "source": {
+            "page": 14,
+            "quote": "ALLCALL"
+          }
+        }
+      ]
+    },
+    {
+      "name": "MODE2",
+      "address": "0x01",
+      "access": "RW",
+      "reset_value": "0x04",
+      "description": "Output configuration.",
+      "source": {
+        "page": 16,
+        "section": "7.3.2",
+        "quote": "Mode register 2 (address 01h)"
+      },
+      "fields": [
+        {
+          "name": "INVRT",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Inverts the outputs",
+          "source": {
+            "page": 16,
+            "quote": "INVRT"
+          }
+        },
+        {
+          "name": "OCH",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "When the outputs change",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "on_stop"
+            },
+            {
+              "value": "0x1",
+              "name": "on_ack"
+            }
+          ],
+          "source": {
+            "page": 16,
+            "quote": "OCH"
+          }
+        },
+        {
+          "name": "OUTDRV",
+          "bits": "2",
+          "access": "RW",
+          "reset": "1",
+          "description": "Output structure",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "open_drain"
+            },
+            {
+              "value": "0x1",
+              "name": "totem_pole"
+            }
+          ],
+          "source": {
+            "page": 16,
+            "quote": "OUTDRV"
+          }
+        },
+        {
+          "name": "OUTNE",
+          "bits": "1:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Output state while OE is high. 3 is the same as 2",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "low"
+            },
+            {
+              "value": "0x1",
+              "name": "by_OUTDRV"
+            },
+            {
+              "value": "0x2",
+              "name": "high_impedance"
+            }
+          ],
+          "source": {
+            "page": 16,
+            "quote": "OUTNE[1:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SUBADR1",
+      "address": "0x02",
+      "access": "RW",
+      "reset_value": "0xE2",
+      "description": "I²C subaddress 1. Bit 0 is always 0.",
+      "source": {
+        "page": 26,
+        "section": "7.3.6",
+        "quote": "02h SUBADR1"
+      },
+      "reset_source": {
+        "page": 26,
+        "quote": "E2h"
+      },
+      "fields": [
+        {
+          "name": "A1",
+          "bits": "7:1",
+          "access": "RW",
+          "reset": "0b1110001",
+          "description": "Subaddress",
+          "source": {
+            "page": 26,
+            "quote": "A1[7:1]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SUBADR2",
+      "address": "0x03",
+      "access": "RW",
+      "reset_value": "0xE4",
+      "description": "I²C subaddress 2. Bit 0 is always 0.",
+      "source": {
+        "page": 26,
+        "section": "7.3.6",
+        "quote": "03h SUBADR2"
+      },
+      "reset_source": {
+        "page": 26,
+        "quote": "E4h"
+      },
+      "fields": [
+        {
+          "name": "A2",
+          "bits": "7:1",
+          "access": "RW",
+          "reset": "0b1110010",
+          "description": "Subaddress",
+          "source": {
+            "page": 26,
+            "quote": "A2[7:1]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SUBADR3",
+      "address": "0x04",
+      "access": "RW",
+      "reset_value": "0xE8",
+      "description": "I²C subaddress 3. Bit 0 is always 0.",
+      "source": {
+        "page": 26,
+        "section": "7.3.6",
+        "quote": "04h SUBADR3"
+      },
+      "reset_source": {
+        "page": 26,
+        "quote": "E8h"
+      },
+      "fields": [
+        {
+          "name": "A3",
+          "bits": "7:1",
+          "access": "RW",
+          "reset": "0b1110100",
+          "description": "Subaddress",
+          "source": {
+            "page": 26,
+            "quote": "A3[7:1]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ALLCALLADR",
+      "address": "0x05",
+      "access": "RW",
+      "reset_value": "0xE0",
+      "description": "LED All Call address. Bit 0 is always 0.",
+      "source": {
+        "page": 26,
+        "section": "7.3.7",
+        "quote": "05h ALLCALLADR"
+      },
+      "fields": [
+        {
+          "name": "AC",
+          "bits": "7:1",
+          "access": "RW",
+          "reset": "0b1110000",
+          "description": "All Call address",
+          "source": {
+            "page": 26,
+            "quote": "AC[7:1]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED0_ON_L",
+      "address": "0x06",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED0 on count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "06h LED0_ON_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED0_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED0_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED0_ON_H",
+      "address": "0x07",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED0 on count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "07h LED0_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED0_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED0 fully on",
+          "source": {
+            "page": 21,
+            "quote": "LED0_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED0_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED0_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED0_OFF_L",
+      "address": "0x08",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED0 off count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "08h LED0_OFF_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED0_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED0_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED0_OFF_H",
+      "address": "0x09",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED0 off count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "09h LED0_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED0_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED0 fully off",
+          "source": {
+            "page": 21,
+            "quote": "LED0_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED0_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED0_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED1_ON_L",
+      "address": "0x0A",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED1 on count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "0Ah LED1_ON_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED1_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED1_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED1_ON_H",
+      "address": "0x0B",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED1 on count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "0Bh LED1_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED1_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED1 fully on",
+          "source": {
+            "page": 21,
+            "quote": "LED1_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED1_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED1_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED1_OFF_L",
+      "address": "0x0C",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED1 off count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "0Ch LED1_OFF_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED1_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED1_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED1_OFF_H",
+      "address": "0x0D",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED1 off count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "0Dh LED1_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED1_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED1 fully off",
+          "source": {
+            "page": 21,
+            "quote": "LED1_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED1_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED1_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED2_ON_L",
+      "address": "0x0E",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED2 on count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "0Eh LED2_ON_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED2_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED2_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED2_ON_H",
+      "address": "0x0F",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED2 on count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "0Fh LED2_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED2_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED2 fully on",
+          "source": {
+            "page": 21,
+            "quote": "LED2_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED2_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED2_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED2_OFF_L",
+      "address": "0x10",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED2 off count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "10h LED2_OFF_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED2_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED2_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED2_OFF_H",
+      "address": "0x11",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED2 off count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "11h LED2_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED2_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED2 fully off",
+          "source": {
+            "page": 21,
+            "quote": "LED2_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED2_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED2_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED3_ON_L",
+      "address": "0x12",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED3 on count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "12h LED3_ON_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED3_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED3_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED3_ON_H",
+      "address": "0x13",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED3 on count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "13h LED3_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED3_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED3 fully on",
+          "source": {
+            "page": 21,
+            "quote": "LED3_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED3_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED3_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED3_OFF_L",
+      "address": "0x14",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED3 off count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "14h LED3_OFF_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED3_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED3_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED3_OFF_H",
+      "address": "0x15",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED3 off count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "15h LED3_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED3_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED3 fully off",
+          "source": {
+            "page": 21,
+            "quote": "LED3_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED3_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED3_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED4_ON_L",
+      "address": "0x16",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED4 on count, low byte.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "16h LED4_ON_L"
+      },
+      "reset_source": {
+        "page": 21,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED4_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 21,
+            "quote": "LED4_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED4_ON_H",
+      "address": "0x17",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED4 on count, high bits.",
+      "source": {
+        "page": 21,
+        "section": "7.3.3",
+        "quote": "17h LED4_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED4_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED4 fully on",
+          "source": {
+            "page": 21,
+            "quote": "LED4_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED4_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 21,
+            "quote": "LED4_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED4_OFF_L",
+      "address": "0x18",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED4 off count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "18h LED4_OFF_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED4_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED4_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED4_OFF_H",
+      "address": "0x19",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED4 off count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "19h LED4_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED4_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED4 fully off",
+          "source": {
+            "page": 22,
+            "quote": "LED4_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED4_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED4_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED5_ON_L",
+      "address": "0x1A",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED5 on count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "1Ah LED5_ON_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED5_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED5_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED5_ON_H",
+      "address": "0x1B",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED5 on count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "1Bh LED5_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED5_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED5 fully on",
+          "source": {
+            "page": 22,
+            "quote": "LED5_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED5_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED5_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED5_OFF_L",
+      "address": "0x1C",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED5 off count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "1Ch LED5_OFF_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED5_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED5_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED5_OFF_H",
+      "address": "0x1D",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED5 off count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "1Dh LED5_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED5_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED5 fully off",
+          "source": {
+            "page": 22,
+            "quote": "LED5_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED5_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED5_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED6_ON_L",
+      "address": "0x1E",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED6 on count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "1Eh LED6_ON_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED6_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED6_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED6_ON_H",
+      "address": "0x1F",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED6 on count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "1Fh LED6_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED6_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED6 fully on",
+          "source": {
+            "page": 22,
+            "quote": "LED6_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED6_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED6_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED6_OFF_L",
+      "address": "0x20",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED6 off count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "20h LED6_OFF_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED6_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED6_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED6_OFF_H",
+      "address": "0x21",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED6 off count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "21h LED6_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED6_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED6 fully off",
+          "source": {
+            "page": 22,
+            "quote": "LED6_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED6_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED6_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED7_ON_L",
+      "address": "0x22",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED7 on count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "22h LED7_ON_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED7_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED7_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED7_ON_H",
+      "address": "0x23",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED7 on count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "23h LED7_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED7_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED7 fully on",
+          "source": {
+            "page": 22,
+            "quote": "LED7_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED7_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED7_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED7_OFF_L",
+      "address": "0x24",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED7 off count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "24h LED7_OFF_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED7_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED7_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED7_OFF_H",
+      "address": "0x25",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED7 off count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "25h LED7_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED7_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED7 fully off",
+          "source": {
+            "page": 22,
+            "quote": "LED7_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED7_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED7_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED8_ON_L",
+      "address": "0x26",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED8 on count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "26h LED8_ON_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED8_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED8_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED8_ON_H",
+      "address": "0x27",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED8 on count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "27h LED8_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED8_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED8 fully on",
+          "source": {
+            "page": 22,
+            "quote": "LED8_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED8_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED8_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED8_OFF_L",
+      "address": "0x28",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED8 off count, low byte.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "28h LED8_OFF_L"
+      },
+      "reset_source": {
+        "page": 22,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED8_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 22,
+            "quote": "LED8_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED8_OFF_H",
+      "address": "0x29",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED8 off count, high bits.",
+      "source": {
+        "page": 22,
+        "section": "7.3.3",
+        "quote": "29h LED8_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED8_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED8 fully off",
+          "source": {
+            "page": 22,
+            "quote": "LED8_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED8_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 22,
+            "quote": "LED8_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED9_ON_L",
+      "address": "0x2A",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED9 on count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "2Ah LED9_ON_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED9_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED9_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED9_ON_H",
+      "address": "0x2B",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED9 on count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "2Bh LED9_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED9_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED9 fully on",
+          "source": {
+            "page": 23,
+            "quote": "LED9_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED9_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED9_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED9_OFF_L",
+      "address": "0x2C",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED9 off count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "2Ch LED9_OFF_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED9_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED9_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED9_OFF_H",
+      "address": "0x2D",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED9 off count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "2Dh LED9_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED9_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED9 fully off",
+          "source": {
+            "page": 23,
+            "quote": "LED9_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED9_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED9_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED10_ON_L",
+      "address": "0x2E",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED10 on count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "2Eh LED10_ON_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED10_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED10_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED10_ON_H",
+      "address": "0x2F",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED10 on count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "2Fh LED10_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED10_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED10 fully on",
+          "source": {
+            "page": 23,
+            "quote": "LED10_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED10_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED10_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED10_OFF_L",
+      "address": "0x30",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED10 off count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "30h LED10_OFF_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED10_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED10_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED10_OFF_H",
+      "address": "0x31",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED10 off count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "31h LED10_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED10_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED10 fully off",
+          "source": {
+            "page": 23,
+            "quote": "LED10_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED10_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED10_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED11_ON_L",
+      "address": "0x32",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED11 on count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "32h LED11_ON_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED11_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED11_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED11_ON_H",
+      "address": "0x33",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED11 on count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "33h LED11_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED11_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED11 fully on",
+          "source": {
+            "page": 23,
+            "quote": "LED11_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED11_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED11_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED11_OFF_L",
+      "address": "0x34",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED11 off count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "34h LED11_OFF_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED11_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED11_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED11_OFF_H",
+      "address": "0x35",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED11 off count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "35h LED11_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED11_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED11 fully off",
+          "source": {
+            "page": 23,
+            "quote": "LED11_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED11_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED11_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED12_ON_L",
+      "address": "0x36",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED12 on count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "36h LED12_ON_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED12_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED12_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED12_ON_H",
+      "address": "0x37",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED12 on count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "37h LED12_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED12_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED12 fully on",
+          "source": {
+            "page": 23,
+            "quote": "LED12_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED12_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED12_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED12_OFF_L",
+      "address": "0x38",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED12 off count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "38h LED12_OFF_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED12_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED12_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED12_OFF_H",
+      "address": "0x39",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED12 off count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "39h LED12_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED12_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED12 fully off",
+          "source": {
+            "page": 23,
+            "quote": "LED12_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED12_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED12_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED13_ON_L",
+      "address": "0x3A",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED13 on count, low byte.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "3Ah LED13_ON_L"
+      },
+      "reset_source": {
+        "page": 23,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED13_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 23,
+            "quote": "LED13_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED13_ON_H",
+      "address": "0x3B",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED13 on count, high bits.",
+      "source": {
+        "page": 23,
+        "section": "7.3.3",
+        "quote": "3Bh LED13_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED13_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED13 fully on",
+          "source": {
+            "page": 23,
+            "quote": "LED13_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED13_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 23,
+            "quote": "LED13_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED13_OFF_L",
+      "address": "0x3C",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED13 off count, low byte.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "3Ch LED13_OFF_L"
+      },
+      "reset_source": {
+        "page": 24,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED13_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 24,
+            "quote": "LED13_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED13_OFF_H",
+      "address": "0x3D",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED13 off count, high bits.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "3Dh LED13_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED13_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED13 fully off",
+          "source": {
+            "page": 24,
+            "quote": "LED13_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED13_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 24,
+            "quote": "LED13_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED14_ON_L",
+      "address": "0x3E",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED14 on count, low byte.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "3Eh LED14_ON_L"
+      },
+      "reset_source": {
+        "page": 24,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED14_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 24,
+            "quote": "LED14_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED14_ON_H",
+      "address": "0x3F",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED14 on count, high bits.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "3Fh LED14_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED14_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED14 fully on",
+          "source": {
+            "page": 24,
+            "quote": "LED14_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED14_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 24,
+            "quote": "LED14_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED14_OFF_L",
+      "address": "0x40",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED14 off count, low byte.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "40h LED14_OFF_L"
+      },
+      "reset_source": {
+        "page": 24,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED14_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 24,
+            "quote": "LED14_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED14_OFF_H",
+      "address": "0x41",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED14 off count, high bits.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "41h LED14_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED14_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED14 fully off",
+          "source": {
+            "page": 24,
+            "quote": "LED14_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED14_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 24,
+            "quote": "LED14_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED15_ON_L",
+      "address": "0x42",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED15 on count, low byte.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "42h LED15_ON_L"
+      },
+      "reset_source": {
+        "page": 24,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED15_ON_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 24,
+            "quote": "LED15_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED15_ON_H",
+      "address": "0x43",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED15 on count, high bits.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "43h LED15_ON_H"
+      },
+      "fields": [
+        {
+          "name": "LED15_ON_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "LED15 fully on",
+          "source": {
+            "page": 24,
+            "quote": "LED15_ON_H[4]"
+          }
+        },
+        {
+          "name": "LED15_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 24,
+            "quote": "LED15_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED15_OFF_L",
+      "address": "0x44",
+      "access": "RW",
+      "reset_value": "0x00",
+      "description": "LED15 off count, low byte.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "44h LED15_OFF_L"
+      },
+      "reset_source": {
+        "page": 24,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "LED15_OFF_L",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 24,
+            "quote": "LED15_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "LED15_OFF_H",
+      "address": "0x45",
+      "access": "RW",
+      "reset_value": "0x10",
+      "description": "LED15 off count, high bits.",
+      "source": {
+        "page": 24,
+        "section": "7.3.3",
+        "quote": "45h LED15_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "LED15_OFF_H[4]",
+          "bits": "4",
+          "access": "RW",
+          "reset": "1",
+          "description": "LED15 fully off",
+          "source": {
+            "page": 24,
+            "quote": "LED15_OFF_H[4]"
+          }
+        },
+        {
+          "name": "LED15_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "RW",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 24,
+            "quote": "LED15_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ALL_LED_ON_L",
+      "address": "0xFA",
+      "access": "WO",
+      "reset_value": "0x00",
+      "description": "All LEDs on count, low byte.",
+      "source": {
+        "page": 25,
+        "section": "7.3.4",
+        "quote": "FAh ALL_LED_ON_L"
+      },
+      "reset_source": {
+        "page": 25,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "ALL_LED_ON_L",
+          "bits": "7:0",
+          "access": "WO",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 25,
+            "quote": "ALL_LED_ON_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ALL_LED_ON_H",
+      "address": "0xFB",
+      "access": "WO",
+      "reset_value": "0x10",
+      "description": "All LEDs on count, high bits.",
+      "source": {
+        "page": 25,
+        "section": "7.3.4",
+        "quote": "FBh ALL_LED_ON_H"
+      },
+      "fields": [
+        {
+          "name": "ALL_LED_ON_H[4]",
+          "bits": "4",
+          "access": "WO",
+          "reset": "1",
+          "description": "All LEDs fully on",
+          "source": {
+            "page": 25,
+            "quote": "ALL_LED_ON_H[4]"
+          }
+        },
+        {
+          "name": "ALL_LED_ON_H[3:0]",
+          "bits": "3:0",
+          "access": "WO",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 25,
+            "quote": "ALL_LED_ON_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ALL_LED_OFF_L",
+      "address": "0xFC",
+      "access": "WO",
+      "reset_value": "0x00",
+      "description": "All LEDs off count, low byte.",
+      "source": {
+        "page": 25,
+        "section": "7.3.4",
+        "quote": "FCh ALL_LED_OFF_L"
+      },
+      "reset_source": {
+        "page": 25,
+        "quote": "0000 0000*"
+      },
+      "fields": [
+        {
+          "name": "ALL_LED_OFF_L",
+          "bits": "7:0",
+          "access": "WO",
+          "reset": "0x00",
+          "description": "Count bits 7 to 0",
+          "source": {
+            "page": 25,
+            "quote": "ALL_LED_OFF_L[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ALL_LED_OFF_H",
+      "address": "0xFD",
+      "access": "WO",
+      "reset_value": "0x10",
+      "description": "All LEDs off count, high bits.",
+      "source": {
+        "page": 25,
+        "section": "7.3.4",
+        "quote": "FDh ALL_LED_OFF_H"
+      },
+      "fields": [
+        {
+          "name": "ALL_LED_OFF_H[4]",
+          "bits": "4",
+          "access": "WO",
+          "reset": "1",
+          "description": "All LEDs fully off",
+          "source": {
+            "page": 25,
+            "quote": "ALL_LED_OFF_H[4]"
+          }
+        },
+        {
+          "name": "ALL_LED_OFF_H[3:0]",
+          "bits": "3:0",
+          "access": "WO",
+          "reset": "0",
+          "description": "Count bits 11 to 8",
+          "source": {
+            "page": 25,
+            "quote": "ALL_LED_OFF_H[3:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PRE_SCALE",
+      "address": "0xFE",
+      "access": "RW",
+      "reset_value": "0x1E",
+      "description": "PWM frequency. Writable only while SLEEP is 1, minimum 3.",
+      "source": {
+        "page": 25,
+        "section": "7.3.5",
+        "quote": "FEh PRE_SCALE"
+      },
+      "reset_source": {
+        "page": 25,
+        "quote": "0001 1110*"
+      },
+      "fields": [
+        {
+          "name": "PRE_SCALE",
+          "bits": "7:0",
+          "access": "RW",
+          "reset": "0x1E",
+          "description": "Prescaler",
+          "source": {
+            "page": 25,
+            "quote": "PRE_SCALE[7:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TestMode",
+      "address": "0xFF",
+      "access": "RW",
+      "reset_value": null,
+      "description": "Reserved. Do not write.",
+      "source": {
+        "page": 13,
+        "section": "7.3",
+        "quote": "FF 1 1 1 1 1 1 1 1 TestMode"
+      },
+      "fields": []
+    }
+  ]
+}

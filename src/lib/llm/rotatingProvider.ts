@@ -47,8 +47,4 @@ export class RotatingProvider implements LLMProvider {
       yield* this.active.extractFromPdfStream!(pdf, prompt);
     }
   }
-
-  reasonText(prompt: string): Promise<string> {
-    return this.withRetry((p) => p.reasonText(prompt));
-  }
 }

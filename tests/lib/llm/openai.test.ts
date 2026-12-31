@@ -17,9 +17,4 @@ describe("OpenAIProvider", () => {
     expect(content.some((c: Part) => c.type === "text" && c.text === "prompt")).toBe(true);
     expect(content.some((c: Part) => c.type === "file")).toBe(true);
   });
-  it("reasonText returns the message content", async () => {
-    const client = fakeClient("STEPS");
-    const p = new OpenAIProvider("KEY", client as never);
-    expect(await p.reasonText("p")).toBe("STEPS");
-  });
 });

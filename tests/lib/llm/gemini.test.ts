@@ -24,18 +24,9 @@ describe("GeminiProvider", () => {
     expect(parts.some((x: Part) => x.text === "do it")).toBe(true);
   });
 
-  it("reasonText sends a text-only request", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(okResponse("STEP"));
-    const p = new GeminiProvider("K", fetchMock);
-    const out = await p.reasonText("prompt");
-    expect(out).toBe("STEP");
-    const body = JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string);
-    expect(body.contents[0].parts).toEqual([{ text: "prompt" }]);
-  });
-
   it("throws ProviderError on 429", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response("limit: 0", { status: 429 }));
     const p = new GeminiProvider("K", fetchMock);
-    await expect(p.reasonText("x")).rejects.toBeInstanceOf(ProviderError);
+    await expect(p.extractFromPdf(Buffer.from("x"), "p")).rejects.toBeInstanceOf(ProviderError);
   });
 });

@@ -19,10 +19,6 @@ function fakeProvider(key: string, opts: { failOnce?: boolean } = {}): LLMProvid
       if (opts.failOnce && !failed) { failed = true; throw new RateLimitError("limited"); }
       yield `stream:${key}`;
     },
-    async reasonText() {
-      if (opts.failOnce && !failed) { failed = true; throw new RateLimitError("limited"); }
-      return `text:${key}`;
-    },
   };
 }
 
@@ -31,7 +27,7 @@ describe("RotatingProvider", () => {
     const rotator = new KeyRotator(["k1", "k2"]);
     const factory = vi.fn((key: string) => fakeProvider(key));
     const p = new RotatingProvider(rotator, factory);
-    expect(await p.reasonText("x")).toBe("text:k1");
+    expect(await p.extractFromPdf(Buffer.from("x"), "prompt")).toBe("pdf:k1");
     expect(factory).toHaveBeenCalledTimes(1);
   });
 
@@ -39,7 +35,7 @@ describe("RotatingProvider", () => {
     const rotator = new KeyRotator(["k1", "k2"]);
     const factory = vi.fn((key: string) => fakeProvider(key, { failOnce: key === "k1" }));
     const p = new RotatingProvider(rotator, factory);
-    expect(await p.reasonText("x")).toBe("text:k2");
+    expect(await p.extractFromPdf(Buffer.from("x"), "prompt")).toBe("pdf:k2");
     expect(factory).toHaveBeenCalledTimes(2);
   });
 
@@ -47,7 +43,7 @@ describe("RotatingProvider", () => {
     const rotator = new KeyRotator(["only"]);
     const factory = vi.fn((key: string) => fakeProvider(key, { failOnce: true }));
     const p = new RotatingProvider(rotator, factory);
-    await expect(p.reasonText("x")).rejects.toThrow("limited");
+    await expect(p.extractFromPdf(Buffer.from("x"), "prompt")).rejects.toThrow("limited");
   });
 
   it("rethrows non-429 errors without rotating", async () => {
@@ -55,10 +51,9 @@ describe("RotatingProvider", () => {
     const factory = vi.fn((): LLMProvider => ({
       name: "gemini",
       extractFromPdf: async () => { throw new Error("boom"); },
-      reasonText: async () => { throw new Error("boom"); },
     }));
     const p = new RotatingProvider(rotator, factory);
-    await expect(p.reasonText("x")).rejects.toThrow("boom");
+    await expect(p.extractFromPdf(Buffer.from("x"), "prompt")).rejects.toThrow("boom");
     expect(factory).toHaveBeenCalledTimes(1);
   });
 
