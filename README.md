@@ -169,9 +169,42 @@ hardware/tmp117/        # board test for the TMP117 driver
 
 ---
 
+## Benchmark
+
+One run on 2026-12-31 with `claude-sonnet-4-6`, the Anthropic model Ackbit uses. 10 chips from 6 manufacturers.
+A value inside a missing register or field counts as wrong.
+
+| Chip | Registers found | Register resets | Fields found | Field access | Field resets | Time |
+|---|---|---|---|---|---|---|
+| TMP117 | 10/10 | 10/10 | 19/19 | 19/19 | 19/19 | 72 s |
+| BME280 | 14/56 | 14/56 | 11/11 | 11/11 | 11/11 | 79 s |
+| LIS3DH | 42/42 | 42/42 | 117/117 | 98/117 | 76/117 | 169 s |
+| INA219 | 6/6 | 6/6 | 6/11 | 5/11 | 4/11 | 84 s |
+| MCP23017 | 21/21 | 21/21 | 27/27 | 25/27 | 25/27 | 98 s |
+| ADS1115 | 4/4 | 4/4 | 12/12 | 12/12 | 12/12 | 48 s |
+| MCP9808 | 8/8 | 8/8 | 25/25 | 25/25 | 25/25 | 67 s |
+| STTS22H | 7/7 | 7/7 | 15/15 | 15/15 | 10/15 | 62 s |
+| VEML7700 | 8/8 | 7/8 | 11/11 | 9/11 | 7/11 | 46 s |
+| PCA9685 | 75/76 | 73/76 | 119/119 | 119/119 | 119/119 | 216 s |
+| **All** | **195/238** | **192/238** | **362/367** | **338/367** | **308/367** | |
+
+What went wrong:
+
+- **BME280:** all 42 calibration registers are missing. They are only mentioned in a note.
+- **INA219:** numbered bits such as `BADC4` to `BADC1` became single fields instead of one 4-bit field.
+- **Unknown resets:** where the datasheet gives no reset value, the model often wrote 0 for the fields.
+- **Clear on read:** some registers were called cleared by reading although the reference map says read-only.
+- No register address was invented.
+
+Limits: the reference maps were transcribed with the help of an AI model and not yet compared with the datasheets by
+a person. The run went through Claude Code, not the API, so the result can differ slightly. Gemini and OpenAI have
+not been measured. Raw numbers are in [`bench/results.json`](bench/results.json).
+
+---
+
 ## Not done yet
 
-- No accuracy figures: the benchmark has not been run, and 5 of the planned 10 chips are missing.
+- The reference maps have not been compared with the datasheets by a person.
 - The generated TMP117 driver compiles for an Arduino Uno but has not been tested on a board.
 - PDFs above about 4 MB fail on Vercel, which limits the size of a request.
 - No CMSIS-SVD export. SVD describes memory-mapped registers with byte offsets. On chips like the
