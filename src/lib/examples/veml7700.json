@@ -1,0 +1,337 @@
+{
+  "device": {
+    "name": "VEML7700",
+    "vendor": "Vishay",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x10"
+    ],
+    "word_size_bits": 16,
+    "byte_order": "little"
+  },
+  "registers": [
+    {
+      "name": "ALS_CONF_0",
+      "address": "0x00",
+      "access": "RW",
+      "reset_value": "0x0001",
+      "description": "Gain, integration time, interrupt and shutdown.",
+      "source": {
+        "page": 7,
+        "section": "Command Code #0",
+        "quote": "Register address = 00h"
+      },
+      "reset_source": {
+        "page": 7,
+        "quote": "Command code 0 default value is 01"
+      },
+      "fields": [
+        {
+          "name": "ALS_GAIN",
+          "bits": "12:11",
+          "access": "RW",
+          "reset": "0",
+          "description": "Gain",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "x1"
+            },
+            {
+              "value": "0x1",
+              "name": "x2"
+            },
+            {
+              "value": "0x2",
+              "name": "x1_8"
+            },
+            {
+              "value": "0x3",
+              "name": "x1_4"
+            }
+          ],
+          "source": {
+            "page": 7,
+            "quote": "ALS_GAIN"
+          }
+        },
+        {
+          "name": "ALS_IT",
+          "bits": "9:6",
+          "access": "RW",
+          "reset": "0",
+          "description": "Integration time",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "100ms"
+            },
+            {
+              "value": "0x1",
+              "name": "200ms"
+            },
+            {
+              "value": "0x2",
+              "name": "400ms"
+            },
+            {
+              "value": "0x3",
+              "name": "800ms"
+            },
+            {
+              "value": "0x8",
+              "name": "50ms"
+            },
+            {
+              "value": "0xc",
+              "name": "25ms"
+            }
+          ],
+          "source": {
+            "page": 7,
+            "quote": "ALS_IT"
+          }
+        },
+        {
+          "name": "ALS_PERS",
+          "bits": "5:4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Persistence before an interrupt",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "1"
+            },
+            {
+              "value": "0x1",
+              "name": "2"
+            },
+            {
+              "value": "0x2",
+              "name": "4"
+            },
+            {
+              "value": "0x3",
+              "name": "8"
+            }
+          ],
+          "source": {
+            "page": 7,
+            "quote": "ALS_PERS"
+          }
+        },
+        {
+          "name": "ALS_INT_EN",
+          "bits": "1",
+          "access": "RW",
+          "reset": "0",
+          "description": "Enables the interrupt",
+          "source": {
+            "page": 7,
+            "quote": "ALS_INT_EN"
+          }
+        },
+        {
+          "name": "ALS_SD",
+          "bits": "0",
+          "access": "RW",
+          "reset": "1",
+          "description": "Shutdown",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "power_on"
+            },
+            {
+              "value": "0x1",
+              "name": "shut_down"
+            }
+          ],
+          "source": {
+            "page": 7,
+            "quote": "ALS_SD"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ALS_WH",
+      "address": "0x01",
+      "access": "RW",
+      "reset_value": null,
+      "description": "High threshold.",
+      "source": {
+        "page": 8,
+        "section": "Command Code #1",
+        "quote": "Command code address = 01h"
+      },
+      "fields": []
+    },
+    {
+      "name": "ALS_WL",
+      "address": "0x02",
+      "access": "RW",
+      "reset_value": null,
+      "description": "Low threshold.",
+      "source": {
+        "page": 8,
+        "section": "Command Code #2",
+        "quote": "Command code address = 02h"
+      },
+      "fields": []
+    },
+    {
+      "name": "Power saving",
+      "address": "0x03",
+      "access": "RW",
+      "reset_value": null,
+      "description": "Power saving mode.",
+      "source": {
+        "page": 8,
+        "section": "Command Code #3",
+        "quote": "Command code address = 03h"
+      },
+      "fields": [
+        {
+          "name": "PSM",
+          "bits": "2:1",
+          "access": "RW",
+          "reset": "",
+          "description": "Power saving mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "mode_1"
+            },
+            {
+              "value": "0x1",
+              "name": "mode_2"
+            },
+            {
+              "value": "0x2",
+              "name": "mode_3"
+            },
+            {
+              "value": "0x3",
+              "name": "mode_4"
+            }
+          ],
+          "source": {
+            "page": 8,
+            "quote": "PSM"
+          }
+        },
+        {
+          "name": "PSM_EN",
+          "bits": "0",
+          "access": "RW",
+          "reset": "",
+          "description": "Enables power saving",
+          "source": {
+            "page": 8,
+            "quote": "PSM_EN"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ALS",
+      "address": "0x04",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Ambient light result.",
+      "source": {
+        "page": 8,
+        "section": "Command Code #4",
+        "quote": "Command code address = 04h"
+      },
+      "fields": []
+    },
+    {
+      "name": "WHITE",
+      "address": "0x05",
+      "access": "RO",
+      "reset_value": null,
+      "description": "White channel result.",
+      "source": {
+        "page": 8,
+        "section": "Command Code #5",
+        "quote": "Command code address = 05h"
+      },
+      "fields": []
+    },
+    {
+      "name": "ALS_INT",
+      "address": "0x06",
+      "access": "RO",
+      "reset_value": null,
+      "description": "Interrupt status.",
+      "source": {
+        "page": 9,
+        "section": "Command Code #6",
+        "quote": "Command code address = 06h"
+      },
+      "fields": [
+        {
+          "name": "int_th_low",
+          "bits": "15",
+          "access": "RO",
+          "reset": "",
+          "description": "Low threshold crossed",
+          "source": {
+            "page": 9,
+            "quote": "int_th_low"
+          }
+        },
+        {
+          "name": "int_th_high",
+          "bits": "14",
+          "access": "RO",
+          "reset": "",
+          "description": "High threshold crossed",
+          "source": {
+            "page": 9,
+            "quote": "int_th_high"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ID",
+      "address": "0x07",
+      "access": "RO",
+      "reset_value": "0xC481",
+      "description": "Device ID. The high byte is 0xD4 on the variant with slave address 0x90.",
+      "source": {
+        "page": 9,
+        "section": "Command Code #7",
+        "quote": "Command code address = 07h"
+      },
+      "fields": [
+        {
+          "name": "Slave address option code",
+          "bits": "15:8",
+          "access": "RO",
+          "reset": "0xC4",
+          "description": "Depends on the slave address option",
+          "source": {
+            "page": 9,
+            "quote": "Slave address option code"
+          }
+        },
+        {
+          "name": "Device ID code",
+          "bits": "7:0",
+          "access": "RO",
+          "reset": "0x81",
+          "description": "Fixed",
+          "source": {
+            "page": 9,
+            "quote": "Device ID code"
+          }
+        }
+      ]
+    }
+  ]
+}

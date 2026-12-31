@@ -1,0 +1,373 @@
+{
+  "device": {
+    "name": "ADS1115",
+    "vendor": "Texas Instruments",
+    "bus": "I2C",
+    "i2c_addresses": [
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B"
+    ],
+    "word_size_bits": 16,
+    "byte_order": "big"
+  },
+  "registers": [
+    {
+      "name": "Conversion",
+      "address": "0x00",
+      "access": "RO",
+      "reset_value": "0x0000",
+      "description": "Result of the last conversion, two's complement.",
+      "source": {
+        "page": 24,
+        "section": "8.1.2",
+        "quote": "Conversion Register (P[1:0] = 00b) [reset = 0000h]"
+      },
+      "reset_source": {
+        "page": 24,
+        "quote": "[reset = 0000h]"
+      },
+      "fields": [
+        {
+          "name": "D",
+          "bits": "15:0",
+          "access": "RO",
+          "reset": "0x0000",
+          "description": "16-bit conversion result",
+          "source": {
+            "page": 24,
+            "quote": "D[15:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Config",
+      "address": "0x01",
+      "access": "RW",
+      "reset_value": "0x8583",
+      "description": "Operating mode, input, data rate, range and comparator.",
+      "source": {
+        "page": 25,
+        "section": "8.1.3",
+        "quote": "Config Register (P[1:0] = 01b) [reset = 8583h]"
+      },
+      "reset_source": {
+        "page": 25,
+        "quote": "[reset = 8583h]"
+      },
+      "fields": [
+        {
+          "name": "OS",
+          "bits": "15",
+          "access": "RW",
+          "reset": "1",
+          "description": "Write 1 to start a single conversion. Reads 0 while converting",
+          "source": {
+            "page": 25,
+            "quote": "OS"
+          }
+        },
+        {
+          "name": "MUX",
+          "bits": "14:12",
+          "access": "RW",
+          "reset": "0b000",
+          "description": "Input multiplexer",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "AIN0_AIN1"
+            },
+            {
+              "value": "0x1",
+              "name": "AIN0_AIN3"
+            },
+            {
+              "value": "0x2",
+              "name": "AIN1_AIN3"
+            },
+            {
+              "value": "0x3",
+              "name": "AIN2_AIN3"
+            },
+            {
+              "value": "0x4",
+              "name": "AIN0_GND"
+            },
+            {
+              "value": "0x5",
+              "name": "AIN1_GND"
+            },
+            {
+              "value": "0x6",
+              "name": "AIN2_GND"
+            },
+            {
+              "value": "0x7",
+              "name": "AIN3_GND"
+            }
+          ],
+          "source": {
+            "page": 25,
+            "quote": "MUX[2:0]"
+          }
+        },
+        {
+          "name": "PGA",
+          "bits": "11:9",
+          "access": "RW",
+          "reset": "0b010",
+          "description": "Full-scale range. 6 and 7 are also 0.256 V",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "6V144"
+            },
+            {
+              "value": "0x1",
+              "name": "4V096"
+            },
+            {
+              "value": "0x2",
+              "name": "2V048"
+            },
+            {
+              "value": "0x3",
+              "name": "1V024"
+            },
+            {
+              "value": "0x4",
+              "name": "0V512"
+            },
+            {
+              "value": "0x5",
+              "name": "0V256"
+            }
+          ],
+          "source": {
+            "page": 26,
+            "quote": "PGA[2:0]"
+          }
+        },
+        {
+          "name": "MODE",
+          "bits": "8",
+          "access": "RW",
+          "reset": "1",
+          "description": "Operating mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "continuous"
+            },
+            {
+              "value": "0x1",
+              "name": "single_shot"
+            }
+          ],
+          "source": {
+            "page": 26,
+            "quote": "MODE"
+          }
+        },
+        {
+          "name": "DR",
+          "bits": "7:5",
+          "access": "RW",
+          "reset": "0b100",
+          "description": "Data rate",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "8SPS"
+            },
+            {
+              "value": "0x1",
+              "name": "16SPS"
+            },
+            {
+              "value": "0x2",
+              "name": "32SPS"
+            },
+            {
+              "value": "0x3",
+              "name": "64SPS"
+            },
+            {
+              "value": "0x4",
+              "name": "128SPS"
+            },
+            {
+              "value": "0x5",
+              "name": "250SPS"
+            },
+            {
+              "value": "0x6",
+              "name": "475SPS"
+            },
+            {
+              "value": "0x7",
+              "name": "860SPS"
+            }
+          ],
+          "source": {
+            "page": 26,
+            "quote": "DR[2:0]"
+          }
+        },
+        {
+          "name": "COMP_MODE",
+          "bits": "4",
+          "access": "RW",
+          "reset": "0",
+          "description": "Comparator mode",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "traditional"
+            },
+            {
+              "value": "0x1",
+              "name": "window"
+            }
+          ],
+          "source": {
+            "page": 26,
+            "quote": "COMP_MODE"
+          }
+        },
+        {
+          "name": "COMP_POL",
+          "bits": "3",
+          "access": "RW",
+          "reset": "0",
+          "description": "Polarity of ALERT/RDY",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "active_low"
+            },
+            {
+              "value": "0x1",
+              "name": "active_high"
+            }
+          ],
+          "source": {
+            "page": 26,
+            "quote": "COMP_POL"
+          }
+        },
+        {
+          "name": "COMP_LAT",
+          "bits": "2",
+          "access": "RW",
+          "reset": "0",
+          "description": "Latching comparator",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "nonlatching"
+            },
+            {
+              "value": "0x1",
+              "name": "latching"
+            }
+          ],
+          "source": {
+            "page": 26,
+            "quote": "COMP_LAT"
+          }
+        },
+        {
+          "name": "COMP_QUE",
+          "bits": "1:0",
+          "access": "RW",
+          "reset": "0b11",
+          "description": "Comparator queue and disable",
+          "enums": [
+            {
+              "value": "0x0",
+              "name": "one_conversion"
+            },
+            {
+              "value": "0x1",
+              "name": "two_conversions"
+            },
+            {
+              "value": "0x2",
+              "name": "four_conversions"
+            },
+            {
+              "value": "0x3",
+              "name": "disable"
+            }
+          ],
+          "source": {
+            "page": 26,
+            "quote": "COMP_QUE[1:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lo_thresh",
+      "address": "0x02",
+      "access": "RW",
+      "reset_value": "0x8000",
+      "description": "Low threshold, two's complement.",
+      "source": {
+        "page": 27,
+        "section": "8.1.4",
+        "quote": "Lo_thresh (P[1:0] = 10b) [reset = 8000h]"
+      },
+      "reset_source": {
+        "page": 27,
+        "quote": "[reset = 8000h]"
+      },
+      "fields": [
+        {
+          "name": "Lo_thresh",
+          "bits": "15:0",
+          "access": "RW",
+          "reset": "0x8000",
+          "description": "Low threshold value",
+          "source": {
+            "page": 27,
+            "quote": "Lo_thresh[15:0]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hi_thresh",
+      "address": "0x03",
+      "access": "RW",
+      "reset_value": "0x7FFF",
+      "description": "High threshold, two's complement.",
+      "source": {
+        "page": 27,
+        "section": "8.1.4",
+        "quote": "Hi_thresh (P[1:0] = 11b) [reset = 7FFFh]"
+      },
+      "reset_source": {
+        "page": 27,
+        "quote": "[reset = 7FFFh]"
+      },
+      "fields": [
+        {
+          "name": "Hi_thresh",
+          "bits": "15:0",
+          "access": "RW",
+          "reset": "0x7FFF",
+          "description": "High threshold value",
+          "source": {
+            "page": 27,
+            "quote": "Hi_thresh[15:0]"
+          }
+        }
+      ]
+    }
+  ]
+}
